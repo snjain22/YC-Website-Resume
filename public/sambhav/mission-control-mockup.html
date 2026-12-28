@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sambhav Nath Jain · AI engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04060d;--panel:#0a1020;--line:#16233a;--line2:#223655;--txt:#d7e2f0;--dim:#7d8fa8;--cy:#38bdf8;--cy2:#7dd3fc;--amb:#f59e0b;--grn:#4ade80;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--sans:'Space Grotesk',system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--txt);font-family:var(--sans)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.mono{font-family:var(--mono)}.dim{color:var(--dim)}.cy{color:var(--cy)}.grn{color:var(--grn)}.amb{color:var(--amb)}
+.lbl{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 20px 30px,#fff8,transparent),radial-gradient(1px 1px at 140px 80px,#fff6,transparent),radial-gradient(1.5px 1.5px at 260px 160px,#fffa,transparent),radial-gradient(1px 1px at 380px 40px,#fff5,transparent),radial-gradient(1px 1px at 90px 210px,#fff7,transparent),radial-gradient(1px 1px at 330px 260px,#fff4,transparent);background-size:420px 300px}
+nav{position:sticky;top:0;z-index:5;background:#04060dcc;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-family:var(--mono);font-size:13px;letter-spacing:.08em}.brand b{color:var(--cy);font-weight:500}
+.links{display:flex;gap:28px;font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:.08em}
+.links a:hover{color:var(--cy)}
+.navr{display:flex;align-items:center;gap:16px;font-family:var(--mono);font-size:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;padding:10px 16px;border:1px solid var(--line2);border-radius:6px;color:var(--txt);background:transparent}
+.btn.game{border-color:#f59e0b;color:#fbbf24}.btn.game:hover{background:#f59e0b1a}
+.btn.pri{background:var(--cy);border-color:var(--cy);color:#02131f;font-weight:500}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--grn);display:inline-block;box-shadow:0 0 8px var(--grn)}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:24px;align-items:center;min-height:620px;position:relative}
+.kick{display:flex;gap:10px;align-items:center;font-family:var(--mono);font-size:12px;color:var(--cy);letter-spacing:.12em}
+h1{font-size:64px;line-height:1;margin:18px 0 18px;font-weight:600;letter-spacing:-.02em}
+h1 span{color:var(--dim);font-weight:400}
+.lead{font-size:19px;line-height:1.55;color:#b8c6d8;max-width:500px;margin:0 0 26px}
+.status{border:1px solid var(--line);border-radius:8px;background:#070c18cc;padding:14px 16px;font-family:var(--mono);font-size:12px;line-height:2;max-width:480px;margin-bottom:28px}
+.status div{display:flex;justify-content:space-between;gap:16px}.status span:first-child{color:var(--dim)}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.orbit{position:relative;height:560px}
+.orbit svg{width:100%;height:100%}
+.ring{fill:none;stroke:var(--line2);stroke-width:1}
+.ring.dash{stroke-dasharray:3 6}
+.sat circle{fill:var(--cy)}.sat text{fill:var(--cy2);font-family:var(--mono);font-size:11px;letter-spacing:.1em}
+.spin{transform-origin:330px 280px;animation:spin 80s linear infinite}
+.spin2{transform-origin:330px 280px;animation:spin 140s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tip{position:absolute;right:6px;top:36px;width:270px;background:#0a1222ee;border:1px solid var(--cy);border-radius:8px;padding:14px 16px;font-size:13px;line-height:1.5}
+.tip h4{margin:6px 0 2px;font-size:16px;font-weight:500}
+.tip .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tag{font-family:var(--mono);font-size:10.5px;padding:3px 7px;border:1px solid var(--line2);border-radius:4px;color:var(--cy2)}
+.tele{border-bottom:1px solid var(--line);background:#060a15}
+.tele .wrap{display:grid;grid-template-columns:repeat(5,1fr)}
+.tcell{padding:22px 20px;border-left:1px solid var(--line)}
+.tcell:last-child{border-right:1px solid var(--line)}
+.tval{font-size:30px;font-weight:500;margin-top:6px;display:flex;align-items:baseline;gap:8px}
+.tval small{font-family:var(--mono);font-size:11px;color:var(--grn)}
+section{padding:96px 0;border-bottom:1px solid var(--line);position:relative}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:44px;gap:20px}
+.sh h2{font-size:40px;margin:10px 0 0;font-weight:500;letter-spacing:-.01em}
+.sh p{max-width:380px;color:var(--dim);margin:0;line-height:1.6}
+.traj{position:relative;height:250px;border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}
+.traj svg{position:absolute;inset:0;width:100%;height:100%}
+.mcards{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;margin-top:20px}
+.card{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:24px}
+.card.active{border-color:var(--cy)}
+.card h3{margin:8px 0 4px;font-size:22px;font-weight:500}
+.card ul{margin:16px 0 0;padding:0;list-style:none}
+.card li{padding:9px 0 9px 22px;position:relative;color:#b8c6d8;line-height:1.55;border-top:1px dashed var(--line)}
+.card li:before{content:'›';position:absolute;left:4px;color:var(--cy);font-family:var(--mono)}
+.mlist{display:flex;flex-direction:column;gap:10px}
+.mrow{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.mrow.on{border-color:var(--cy);background:#0b1730}
+.patch{width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;color:var(--cy2)}
+.mrow .t{font-weight:500}.mrow .s{font-size:13px;color:var(--dim)}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pl{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:22px;display:flex;flex-direction:column;gap:12px;min-height:250px}
+.pl .top{display:flex;justify-content:space-between}
+.pl h3{margin:0;font-size:20px;font-weight:500}
+.pl p{margin:0;color:#aebccf;line-height:1.55;font-size:14.5px;flex:1}
+.pl .metric{font-family:var(--mono);font-size:12px;color:var(--grn);border-top:1px dashed var(--line);padding-top:12px}
+.sys{display:grid;grid-template-columns:1fr 1.3fr;gap:20px}
+.gauges{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:18px}
+.bar{height:6px;background:#111b2e;border-radius:3px;margin:12px 0 10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--cy)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.ground{display:grid;grid-template-columns:1.6fr 1fr;gap:20px}
+.hm{display:grid;grid-template-columns:repeat(52,1fr);gap:3px;margin-top:16px}
+.hm span{aspect-ratio:1;border-radius:2px}
+.yt{border-radius:8px;overflow:hidden;border:1px solid var(--line);margin-top:16px;position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#1b1f3a,#3a1b2e 60%,#f59e0b33)}
+.yt .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.yt .play b{width:58px;height:58px;border-radius:50%;background:#ffffffe6;color:#111;display:flex;align-items:center;justify-content:center;font-size:20px}
+.term{border:1px solid var(--line);border-radius:10px;background:#050a14;overflow:hidden}
+.term .hd{display:flex;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--dim)}
+.term .bd{padding:22px;font-family:var(--mono);font-size:13.5px;line-height:2.1}
+.inp{display:block;width:100%;background:transparent;border:0;border-bottom:1px dashed var(--line2);color:var(--txt);font-family:var(--mono);font-size:13.5px;padding:4px 0;margin-bottom:10px}
+.comms{display:grid;grid-template-columns:1fr 1.3fr;gap:28px;align-items:start}
+.clink{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:13px}
+footer{padding:28px 0;font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+footer .wrap{display:flex;justify-content:space-between}
+.burger{display:none}
+@media(max-width:760px){
+.wrap{padding:0 18px}.links,.navr .clock,.navr .btn{display:none}.navr .btn.game{display:inline-flex;padding:7px 10px;font-size:11px}.burger{display:none;font-family:var(--mono);font-size:12px;border:1px solid var(--line2);border-radius:6px;padding:7px 10px}
+.hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:20px;padding-bottom:40px}.hero .wrap>*{min-width:0}
+h1{font-size:42px}.lead{font-size:16px}
+.orbit{height:auto;margin:24px 0 0}.orbit svg{height:320px;display:block}.tip{position:relative;right:auto;top:auto;width:auto;margin:0 0 8px}.status div{flex-wrap:wrap;gap:0 12px}.status{line-height:1.9}
+.tele .wrap{grid-template-columns:1fr 1fr;padding:0}.tcell{border-left:0;border-bottom:1px solid var(--line);padding:16px 18px}.tcell:last-child{grid-column:span 2;border-right:0}.tcell:nth-child(odd){border-right:1px solid var(--line)}
+.tval{font-size:24px}
+section{padding:60px 0}.sh{flex-direction:column;align-items:flex-start}.sh h2{font-size:30px}
+.traj{height:180px}.mcards,.sys,.ground,.comms,.pgrid{grid-template-columns:minmax(0,1fr)}.gauges{grid-template-columns:minmax(0,1fr)}.g[style*=span]{grid-column:auto!important}.clink{flex-wrap:wrap;gap:4px 12px}.mrow{grid-template-columns:40px minmax(0,1fr) auto}.pl{min-height:0}
+.hm{grid-template-columns:repeat(26,1fr)}.hm span:nth-child(n+131){display:none}
+footer .wrap{flex-direction:column;gap:8px}}
+</style></head><body>
+
+<nav><div class="wrap">
+<div class="brand"><b>SNJ</b> // MISSION CONTROL</div>
+<div class="links"><a href="#traj">01 TRAJECTORY</a><a href="#payloads">02 PAYLOADS</a><a href="#systems">03 SYSTEMS</a><a href="#ground">04 GROUND</a><a href="#comms">05 COMMS</a></div>
+<div class="navr"><span class="clock dim">UTC 10:42:07</span><a class="btn game" href="mission.html" title="Back to the 3D mission: Earth to the Moon">▶ PLAY THE MISSION</a><a class="btn" data-cv href="assets/resume/Sambhav_Jain_Resume_Kuwait.pdf" download="Sambhav_Jain_Resume.pdf">RESUME PDF ↓</a><span class="burger">MENU</span></div>
+</div></nav>
+
+<header class="hero"><div class="stars"></div><div class="wrap">
+<div>
+<div class="kick"><span class="dot"></span> ALL SYSTEMS NOMINAL · OPEN TO AI ROLES</div>
+<h1>Sambhav<br>Nath Jain<span>.</span></h1>
+<p class="lead">AI engineer. I build agents and multimodal ML systems that leave the launch pad and run in production.</p>
+<div class="status">
+<div><span>CURRENT ORBIT</span><span>Technical Lead · Al Mada</span></div>
+<div><span>MISSION</span><span>WhatsApp AI booking agent</span></div>
+<div><span>CREW</span><span>5 engineers</span></div>
+<div><span>BASE</span><span>India · B.Tech CSE (AI/ML), MIT Manipal</span></div>
+</div>
+<div class="cta"><a class="btn pri" href="#comms">OPEN COMMS →</a><a class="btn" href="#traj">VIEW TRAJECTORY</a><a class="btn game" href="mission.html">▶ FLY THE MISSION (3D)</a></div>
+</div>
+<div class="orbit">
+<svg viewBox="0 0 660 560" preserveAspectRatio="xMidYMid meet">
+<defs><radialGradient id="sun"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f59e0b"/><stop offset="1" stop-color="#f59e0b00"/></radialGradient></defs>
+<ellipse class="ring dash" cx="330" cy="280" rx="95" ry="95"/>
+<ellipse class="ring" cx="330" cy="280" rx="160" ry="160"/>
+<ellipse class="ring dash" cx="330" cy="280" rx="220" ry="220"/>
+<ellipse class="ring" cx="330" cy="280" rx="275" ry="275"/>
+<circle cx="330" cy="280" r="70" fill="url(#sun)" opacity=".5"/>
+<circle cx="330" cy="280" r="30" fill="#f59e0b"/>
+<text x="330" y="335" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#fbbf24" letter-spacing="2">SNJ</text>
+<g class="spin">
+<g class="sat"><circle cx="490" cy="280" r="9" fill="#38bdf8"/><circle cx="490" cy="280" r="17" fill="none" stroke="#38bdf8" stroke-width="1"/><text x="510" y="276">AL MADA</text><text x="510" y="291" fill="#7d8fa8" style="fill:#7d8fa8">2026 →</text></g>
+<g class="sat"><circle cx="175" cy="125" r="6"/><text x="110" y="110">HYPERVERGE</text></g>
+</g>
+<g class="spin2">
+<g class="sat"><circle cx="330" cy="500" r="6"/><text x="345" y="520">ALSHAYA</text></g>
+<g class="sat"><circle cx="110" cy="320" r="5"/><text x="30" y="345">RAPHE</text></g>
+<g class="sat"><circle cx="175" cy="436" r="5"/><text x="95" y="462">SAMSUNG</text></g>
+</g>
+<g class="sat"><circle cx="425" cy="358" r="4" fill="#4ade80"/><text x="436" y="372" style="fill:#4ade80">ANNA K.</text></g>
+<g class="sat"><circle cx="250" cy="210" r="4" fill="#4ade80"/><text x="162" y="206" style="fill:#4ade80">RAG KB</text></g>
+</svg>
+<div class="tip">
+<div class="lbl" style="color:var(--cy)">● SATELLITE LOCKED</div>
+<h4>Technical Lead · Al Mada</h4>
+<div class="dim" style="font-size:12.5px">Aug 2026 – present · Freelance</div>
+<div style="margin-top:8px;color:#b8c6d8">Leading 5 engineers on a multi-tenant WhatsApp AI agent that books restaurant tables.</div>
+<div class="tags"><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Gemini</span><span class="tag">WhatsApp API</span></div>
+</div>
+</div>
+</div></header>
+
+<div class="tele"><div class="wrap">
+<div class="tcell"><div class="lbl">Automated tests</div><div class="tval">~900</div></div>
+<div class="tcell"><div class="lbl">Users served</div><div class="tval">300+</div></div>
+<div class="tcell"><div class="lbl">Missions flown</div><div class="tval">5</div></div>
+<div class="tcell"><div class="lbl">Crew led</div><div class="tval">5</div></div>
+<div class="tcell"><div class="lbl">Built to host</div><div class="tval" style="font-size:16px;font-family:var(--mono);margin-top:14px">~100 restaurants</div></div>
+</div></div>
+
+<section id="traj"><div class="wrap">
+<div class="sh"><div><div class="lbl">01 · Flight log</div><h2>Trajectory</h2></div><p>Every mission so far, plotted from launch. Click a patch to lock on.</p></div>
+<div class="traj"><div class="stars"></div>
+<svg viewBox="0 0 1136 250" preserveAspectRatio="none">
+<path d="M20 230 C 300 225, 520 170, 700 110 S 1000 30, 1116 20" fill="none" stroke="#38bdf8" stroke-width="2"/>
+<path d="M20 230 C 300 225, 520 170, 700 110 S 1000 30, 1116 20" fill="none" stroke="#38bdf8" stroke-width="10" opacity=".12"/>
+<g font-family="JetBrains Mono" font-size="11" fill="#7dd3fc">
+<circle cx="140" cy="227" r="6" fill="#38bdf8"/><text x="120" y="208">2024 · SAMSUNG</text>
+<circle cx="420" cy="195" r="6" fill="#38bdf8"/><text x="380" y="176">MAY 25 · ALSHAYA</text>
+<circle cx="560" cy="160" r="6" fill="#38bdf8"/><text x="530" y="141">JUN 25 · RAPHE</text>
+<circle cx="760" cy="92" r="6" fill="#38bdf8"/><text x="700" y="73">AUG 25 · HYPERVERGE</text>
+<circle cx="1010" cy="38" r="9" fill="#f59e0b"/><circle cx="1010" cy="38" r="16" fill="none" stroke="#f59e0b"/><text x="920" y="70" fill="#fbbf24">AUG 26 · AL MADA</text>
+</g></svg></div>
+<div class="mcards">
+<div class="card active">
+<div class="lbl" style="color:var(--amb)">● Active mission</div>
+<h3>Technical Lead (Freelance) · Al Mada</h3>
+<div class="dim mono" style="font-size:12px">AUG 2026 – PRESENT</div>
+<ul>
+<li>Lead a team of 5 building a multi-tenant WhatsApp AI agent for restaurant bookings.</li>
+<li>FastAPI and PostgreSQL backend, Dockerised on DigitalOcean, on the Meta WhatsApp Cloud API.</li>
+<li>Gemini as the main model, with automatic OpenAI fallback for reliability.</li>
+</ul>
+<div class="chips" style="margin-top:16px"><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span><span class="tag">DigitalOcean</span><span class="tag">Gemini</span><span class="tag">OpenAI</span></div>
+</div>
+<div class="mlist">
+<div class="mrow on"><div class="patch">AM</div><div><div class="t">Al Mada</div><div class="s">Technical Lead</div></div><span class="mono amb" style="font-size:11px">LIVE</span></div>
+<div class="mrow"><div class="patch">HV</div><div><div class="t">HyperVerge</div><div class="s">ML Engineer Intern · NAICS/SIC with multimodal LLMs</div></div><span class="mono dim" style="font-size:11px">25–26</span></div>
+<div class="mrow"><div class="patch">MH</div><div><div class="t">M.H. Alshaya</div><div class="s">Data, Analytics and AI Intern · Kuwait</div></div><span class="mono dim" style="font-size:11px">2025</span></div>
+<div class="mrow"><div class="patch">RM</div><div><div class="t">Raphe mPhibr</div><div class="s">Software Research · GPS-denied UAV nav</div></div><span class="mono dim" style="font-size:11px">2025</span></div>
+<div class="mrow"><div class="patch">SP</div><div><div class="t">Samsung PRISM</div><div class="s">Large Action Model · Gemma-2B on device</div></div><span class="mono dim" style="font-size:11px">24–25</span></div>
+</div></div>
+</div></section>
+
+<section id="payloads"><div class="wrap">
+<div class="sh"><div><div class="lbl">02 · Deployed payloads</div><h2>Things I've shipped</h2></div><p>Systems that made it to orbit, with the numbers that matter.</p></div>
+<div class="pgrid">
+<div class="pl"><div class="top"><span class="lbl">PL-01 · Agent</span><span class="mono grn" style="font-size:11px">● LIVE</span></div><h3>WhatsApp booking agent</h3><p>Multi-tenant conversational agent that takes restaurant reservations end to end on WhatsApp.</p><div class="chips"><span class="tag">FastAPI</span><span class="tag">Gemini</span><span class="tag">Postgres</span></div><div class="metric">5-person team · multi-tenant</div></div>
+<div class="pl"><div class="top"><span class="lbl">PL-02 · Persona</span><span class="mono grn" style="font-size:11px">● LIVE</span></div><h3>Anna Kristina for Zach AI</h3><p>Multi-agent AI persona with long-term memory, modelled on a creator's voice and coaching style.</p><div class="chips"><span class="tag">Multi-agent</span><span class="tag">Memory</span><span class="tag">LLMs</span></div><div class="metric">300+ users</div></div>
+<div class="pl"><div class="top"><span class="lbl">PL-03 · Vision</span><span class="mono dim" style="font-size:11px">● PROD</span></div><h3>Underwriting CV pipeline</h3><p>Multimodal pipeline at HyperVerge for business classification (NAICS/SIC) and shop-image understanding.</p><div class="chips"><span class="tag">VLMs</span><span class="tag">OCR</span><span class="tag">Python</span></div><div class="metric">Shipped to production</div></div>
+<div class="pl"><div class="top"><span class="lbl">PL-04 · Enterprise</span><span class="mono dim" style="font-size:11px">● DONE</span></div><h3>Copilot agents at Alshaya</h3><p>Azure OpenAI and SharePoint automation, Copilot Studio agents with a Power Apps front end, AI Foundry multi-agent MVP.</p><div class="chips"><span class="tag">Azure OpenAI</span><span class="tag">Copilot Studio</span></div><div class="metric">Jira analysis time −90%</div></div>
+<div class="pl"><div class="top"><span class="lbl">PL-05 · Flight</span><span class="mono dim" style="font-size:11px">● DONE</span></div><h3>GPS-denied navigation</h3><p>SITL simulation for VTOL UAVs and a navigation algorithm for flight without GPS at Raphe mPhibr.</p><div class="chips"><span class="tag">SITL</span><span class="tag">Autopilot</span><span class="tag">Linux</span></div><div class="metric">Unified test tooling</div></div>
+<div class="pl"><div class="top"><span class="lbl">PL-06 · Research</span><span class="mono dim" style="font-size:11px">● DONE</span></div><h3>Large Action Model</h3><p>Natural-language control of phone actions (Wi-Fi, SMS) for Samsung PRISM, comparing on-device Gemma-2B (LoRA) with a Llama 3.3 70B cloud agent.</p><div class="chips"><span class="tag">Gemma-2B</span><span class="tag">LoRA</span><span class="tag">Llama 3.3 70B</span></div><div class="metric">First-author paper · CRC Press</div></div>
+</div></div></section>
+
+<section id="systems"><div class="wrap">
+<div class="sh"><div><div class="lbl">03 · Onboard systems</div><h2>Instrument panel</h2></div><p>What's on board, grouped by subsystem.</p></div>
+<div class="sys">
+<div class="card" style="display:flex;align-items:center;justify-content:center;min-height:340px">
+<svg viewBox="0 0 300 300" width="100%" style="max-width:320px">
+<g fill="none" stroke="#16233a"><polygon points="150,30 264,113 220,247 80,247 36,113"/><polygon points="150,70 226,125 197,215 103,215 74,125"/><polygon points="150,110 188,138 174,183 126,183 112,138"/></g>
+<g stroke="#16233a"><line x1="150" y1="150" x2="150" y2="30"/><line x1="150" y1="150" x2="264" y2="113"/><line x1="150" y1="150" x2="220" y2="247"/><line x1="150" y1="150" x2="80" y2="247"/><line x1="150" y1="150" x2="36" y2="113"/></g>
+<polygon points="150,40 250,117 205,226 95,226 60,122" fill="#38bdf833" stroke="#38bdf8" stroke-width="1.5"/>
+<g font-family="JetBrains Mono" font-size="10" fill="#7d8fa8" letter-spacing="1"><text x="150" y="20" text-anchor="middle">AGENTS</text><text x="272" y="110">LLMS</text><text x="226" y="266">BACKEND</text><text x="40" y="266">VISION</text><text x="0" y="108">CLOUD</text></g>
+</svg></div>
+<div class="gauges">
+<div class="g"><div class="lbl">Agents and LLMs</div><div class="bar"><i style="width:94%"></i></div><div class="chips"><span class="tag">Gemini</span><span class="tag">OpenAI</span><span class="tag">LangChain</span><span class="tag">RAG</span><span class="tag">FAISS</span></div></div>
+<div class="g"><div class="lbl">Vision and ML</div><div class="bar"><i style="width:86%"></i></div><div class="chips"><span class="tag">PyTorch</span><span class="tag">OpenCV</span><span class="tag">VLMs</span></div></div>
+<div class="g"><div class="lbl">Backend</div><div class="bar"><i style="width:82%"></i></div><div class="chips"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span></div></div>
+<div class="g"><div class="lbl">Cloud</div><div class="bar"><i style="width:78%"></i></div><div class="chips"><span class="tag">Azure AI</span><span class="tag">Vertex AI</span><span class="tag">AWS</span><span class="tag">DigitalOcean</span></div></div>
+<div class="g" style="grid-column:span 2"><div class="lbl">Off-duty payload</div><div class="chips" style="margin-top:12px"><span class="tag" style="color:var(--amb)">Blender</span><span class="tag" style="color:var(--amb)">Premiere Pro</span><span class="tag" style="color:var(--amb)">Photoshop</span><span class="tag" style="color:var(--amb)">Lightroom</span></div></div>
+</div></div></div></section>
+
+<section id="ground"><div class="wrap">
+<div class="sh"><div><div class="lbl">04 · Ground station</div><h2>Where the work lives</h2></div><p>Code, research and the full résumé.</p></div>
+<div class="ground">
+<a class="card" href="https://github.com/snjain22" target="_blank" rel="noopener" style="display:block;color:inherit;text-decoration:none"><div class="lbl">Code · github.com/snjain22</div><div style="margin-top:12px;font-weight:500">Projects, experiments and the source of this site.</div><div class="dim mono" style="font-size:12px;margin-top:8px">Open GitHub ↗</div></a>
+<div class="card"><div class="lbl">Research · CRC Press 2026</div><div style="margin-top:12px;font-weight:500">First-author paper on a Large Action Model: on-device Gemma-2B versus a Llama 3.3 70B cloud agent.</div><div class="dim mono" style="font-size:12px;margin-top:8px">Taylor &amp; Francis</div></div>
+</div></div></section>
+
+<section id="comms"><div class="wrap">
+<div class="sh"><div><div class="lbl">05 · Comms</div><h2>Open a channel</h2></div><p>Hiring for an AI role, or building something ambitious? Send a signal.</p></div>
+<div class="comms">
+<div>
+<a class="clink" href="mailto:sambhavjain1404@gmail.com"><span>EMAIL</span><span class="cy">sambhavjain1404@gmail.com ↗</span></a>
+<a class="clink" href="https://www.linkedin.com/in/sambhav-jain-631365215" target="_blank" rel="noopener"><span>LINKEDIN</span><span class="cy">/in/sambhav-jain-631365215 ↗</span></a>
+<a class="clink" href="https://github.com/snjain22" target="_blank" rel="noopener"><span>GITHUB</span><span class="cy">/snjain22 ↗</span></a>
+<a class="clink" data-cv href="assets/resume/Sambhav_Jain_Resume_Kuwait.pdf" download="Sambhav_Jain_Resume.pdf"><span>RESUME</span><span class="cy">Download PDF ↓</span></a><a class="clink" data-cv-alt href="assets/resume/Sambhav_Jain_Resume_India.pdf" download="Sambhav_Jain_Resume_India.pdf" style="font-size:.85em;opacity:.75"><span></span><span class="dim" data-cv-alt-t>India version ↓</span></a>
+</div>
+<div class="term"><div class="hd"><span>uplink@snj:~</span><span class="grn">● CONNECTED</span></div>
+<div class="bd">
+<div class="dim">&gt; identify --name</div><input class="inp" id="fn" placeholder="Ada Lovelace">
+<div class="dim">&gt; identify --email</div><input class="inp" id="fe" type="email" placeholder="ada@company.com">
+<div class="dim">&gt; transmit --message</div><input class="inp" id="fm" placeholder="We're hiring an AI engineer…">
+<a class="btn pri" id="fsend" href="mailto:sambhavjain1404@gmail.com" style="margin-top:12px">TRANSMIT ↗</a><div class="dim mono" style="font-size:11px;margin-top:8px">Opens your email app with this filled in.</div>
+</div></div>
+</div></div></section>
+
+<footer><div class="wrap"><span>© 2026 SAMBHAV NATH JAIN · BUILT ON EARTH</span><span>LAT 12.9° N · LON 77.6° E · <span class="grn">ALL SYSTEMS NOMINAL</span></span></div></footer>
+
+<script>
+(()=>{const c=document.querySelector('.clock');const t=()=>{if(c)c.textContent='UTC '+new Date().toISOString().slice(11,19)};t();setInterval(t,1000);
+ const b=document.getElementById('fsend');if(b)b.addEventListener('click',()=>{const v=id=>(document.getElementById(id).value||'').trim(),n=v('fn'),e=v('fe'),m=v('fm');
+  b.href='mailto:sambhavjain1404@gmail.com?subject='+encodeURIComponent('Hello from '+(n||'your site'))+'&body='+encodeURIComponent(m+(n||e?'\n\n'+n+(e?' <'+e+'>':''):''))})})();
+</script>
+<script>
+/* résumé PDF by where the visitor is: India time zone gets the India résumé, everyone else the Kuwait one; the other version stays one click away */
+(()=>{const tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'');const v=/^Asia\/(Kolkata|Calcutta)$/.test(tz)?'India':'Kuwait',o=v==='India'?'Kuwait':'India';
+document.querySelectorAll('[data-cv]').forEach(a=>{a.href='assets/resume/Sambhav_Jain_Resume_'+v+'.pdf';a.download='Sambhav_Jain_Resume.pdf'});
+document.querySelectorAll('[data-cv-alt]').forEach(a=>{a.href='assets/resume/Sambhav_Jain_Resume_'+o+'.pdf';a.download='Sambhav_Jain_Resume_'+o+'.pdf';const t=a.querySelector('[data-cv-alt-t]');if(t)t.textContent=o+' version ↓'});})();
+</script>
+</body></html>
