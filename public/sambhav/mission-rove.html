@@ -507,7 +507,7 @@ let sunLight,hemi,earthLight,sunDisc,earth,earthHalo,youDot,lander,rover,fineMes
 const LMOB=matchMedia('(max-width:820px),(pointer:coarse)').matches; // the land act's mobile switch (terrain resolution)
 const LW=new THREE.Group();scene.add(LW); // the land act's world, in land coordinates (see applyWorld)
 const RV={};let M={};
-const WHEELS=[[.72,-.72],[0,-.72],[-.7,-.72],[.72,.72],[0,.72],[-.7,.72]],RW=.33; // big wheels: room for the logo on the tread
+const WZ=.8,WWID=.4,WHEELS=[[.72,-WZ],[0,-WZ],[-.7,-WZ],[.72,WZ],[0,WZ],[-.7,WZ]],RW=.35; // big, wide wheels: room for a big logo across the tread
 function mats(){
  const foil=canvasTex(256,256,(x,w,h)=>{x.fillStyle='#c8902e';x.fillRect(0,0,w,h);for(let i=0;i<500;i++){const l=Math.random();x.fillStyle=`rgba(${l<.5?90:255},${l<.5?55:220},${l<.5?10:140},${.12+Math.random()*.2})`;x.beginPath();x.moveTo(Math.random()*w,Math.random()*h);x.lineTo(Math.random()*w,Math.random()*h);x.lineTo(Math.random()*w,Math.random()*h);x.fill()}});
  const cells=canvasTex(512,384,(x,w,h)=>{x.fillStyle='#0a1630';x.fillRect(0,0,w,h);const cw=w/8,ch=h/6;for(let i=0;i<8;i++)for(let j=0;j<6;j++){const g=x.createLinearGradient(i*cw,j*ch,(i+1)*cw,(j+1)*ch);g.addColorStop(0,'#1b3a78');g.addColorStop(1,'#0c1d44');x.fillStyle=g;x.fillRect(i*cw+3,j*ch+3,cw-6,ch-6)}x.strokeStyle='#8fa3c0';x.lineWidth=3;x.strokeRect(1,1,w-2,h-2)});
@@ -552,15 +552,15 @@ function buildLander(){lander=new THREE.Group();lander.position.set(LANDER_P.x,L
   add(new THREE.Mesh(new THREE.CylinderGeometry(.34,.42,.12,16),alu),foot.x,-2.12+.06,foot.z);
   const rb=add(new THREE.Mesh(new THREE.BoxGeometry(.2,.2,.2),dark),Math.cos(a)*1.12,.4,Math.sin(a)*1.12);rb.rotation.y=-a}
  // ramp: hinged at the deck edge exactly like the land act's (deployed to -32 deg at touchdown); an inner group stretches it (telescoping)
- // and two side leaves unfold from underneath so the rover's wheel track (1.44 m) fits
+ // and two side leaves unfold from underneath so the rover's wheel track (1.6 m, wide wheels) fits
  const ramp=new THREE.Group();ramp.position.set(1.62,.35,0);ramp.rotation.z=LRAMP_A0;lander.add(ramp);
  const ext=new THREE.Group();ramp.add(ext);
  const railM=new THREE.MeshStandardMaterial({color:0x8a929b,metalness:.5,roughness:.6}),deckM=new THREE.MeshStandardMaterial({color:0x5d646c,metalness:.35,roughness:.8});
  const rail=new THREE.Mesh(new THREE.BoxGeometry(3.3,.08,.16),railM),rail2=rail.clone();rail.position.set(1.65,.02,.5);rail2.position.set(1.65,.02,-.5);
  const deck=new THREE.Mesh(new THREE.BoxGeometry(3.3,.04,1.0),deckM);deck.position.set(1.65,0,0);
  for(const m of[rail,rail2,deck]){m.castShadow=true;ext.add(m)}
- const wings=[];for(const sz of[1,-1]){const wg=new THREE.Group();wg.position.set(0,0,.5*sz);ext.add(wg);const wm=new THREE.Mesh(new THREE.BoxGeometry(3.3,.04,.46),deckM);wm.position.set(1.65,.03,.23*sz);wm.castShadow=true;wg.add(wm);
-  const lip=new THREE.Mesh(new THREE.BoxGeometry(3.3,.07,.05),railM);lip.position.set(1.65,.06,.44*sz);wg.add(lip);wg.rotation.x=Math.PI*sz;wg.userData.sz=sz;wings.push(wg)}
+ const wings=[];for(const sz of[1,-1]){const wg=new THREE.Group();wg.position.set(0,0,.5*sz);ext.add(wg);const wm=new THREE.Mesh(new THREE.BoxGeometry(3.3,.04,.54),deckM);wm.position.set(1.65,.03,.27*sz);wm.castShadow=true;wg.add(wm);
+  const lip=new THREE.Mesh(new THREE.BoxGeometry(3.3,.07,.05),railM);lip.position.set(1.65,.06,.52*sz);wg.add(lip);wg.rotation.x=Math.PI*sz;wg.userData.sz=sz;wings.push(wg)}
  lander.userData.ramp=ramp;lander.userData.ext=ext;lander.userData.wings=wings;
  // final pose: the ramp's foot reaches the ground at RAMP_U1
  {const dy=(LANDER_Y+.35)-RAMP_G,dx=RAMP_U1-RAMP_U0;LRAMP_LF=Math.hypot(dx,dy)+.05;LRAMP_AF=-Math.atan2(dy,dx)}
@@ -643,10 +643,10 @@ function buildRover(){rover=new THREE.Group();rover.rotation.order='YZX';scene.a
  RV.antPitch.rotation.z=1.2;
  // wheels + suspension
  RV.wheels=[];RV.spin=[0,0];
- const wg=new THREE.CylinderGeometry(RW,RW,.22,48);wg.rotateX(Math.PI/2);
+ const wg=new THREE.CylinderGeometry(RW,RW,WWID,56);wg.rotateX(Math.PI/2);
  for(const [x,z] of WHEELS){const g=new THREE.Group();g.position.set(x,RW,z);rover.add(g);const s=new THREE.Group();g.add(s);
   const w=new THREE.Mesh(wg,[M.tread,M.hub,M.hub]);w.castShadow=true;s.add(w);
-  for(let k=0;k<3;k++){const sp=new THREE.Mesh(new THREE.BoxGeometry(RW*1.66,.045,.02),M.dark);sp.rotation.z=k*Math.PI/3;sp.position.z=Math.sign(z)*.115;s.add(sp)}
+  for(let k=0;k<3;k++){const sp=new THREE.Mesh(new THREE.BoxGeometry(RW*1.66,.045,.02),M.dark);sp.rotation.z=k*Math.PI/3;sp.position.z=Math.sign(z)*(WWID/2+.005);s.add(sp)}
   RV.wheels.push({g,s,x,z,off:0})}
  RV.legs=[];for(let i=0;i<10;i++)RV.legs.push(seg(rover,.028,M.alu));
  // robot arm (stowed along the right deck edge)
@@ -676,7 +676,7 @@ function roverLogos(){if(!rover||!LOGO)return;
  logoDecal(RV.body,'#ffffff',1.15,V3(0,.8,.515),[0,0,0],{rough:.4});
  logoDecal(RV.body,'#ffffff',1.15,V3(0,.8,-.515),[0,Math.PI,0],{rough:.4});
  // wheels: the logo raised on the tread, running across it (square to the way the wheel rolls), 4 times round the rim (u = round the rim, v = across the tread)
- {const W=1536,H=163,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#4a4f57';x.fillRect(0,0,W,H);
+ {const W=1536,H=Math.round(1536*WWID/(2*Math.PI*RW)),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#4a4f57';x.fillRect(0,0,W,H);
   x.fillStyle='#3a3e45';for(let i=0;i<48;i++)x.fillRect(i*W/48,0,4,H);
   const lg=logoCanvas('#f4f6f8',.02),lw=H*.94,lh=lw*lg.height/lg.width,sc=Math.min(1,W/4*.8/lh);
   for(let k=0;k<4;k++){x.save();x.translate((k+.5)*W/4,H/2);x.rotate(Math.PI/2);x.drawImage(logoCanvas('#2a2e34',.02),-lw*sc/2+3,-lh*sc/2+3,lw*sc,lh*sc);x.drawImage(lg,-lw*sc/2,-lh*sc/2,lw*sc,lh*sc);x.restore()}
@@ -784,16 +784,23 @@ let tracks,trackI=0;const TRACK_N=4000;
 let stamps=null,stampI=0;const STAMP_N=1800,STAMP_D=2*Math.PI*RW/4; // a stamp every quarter turn, as on the rim (4 logos round it)
 function buildStamps(){if(!LOGO)return;
  // pressed into the regolith: a dark groove with a lit lip, the same recipe as the big signature imprint
- const base=logoCanvas(null,.06),c=document.createElement('canvas');c.width=base.width;c.height=base.height;const x=c.getContext('2d');
+ const PAD=.08,base=logoCanvas(null,PAD),c=document.createElement('canvas');c.width=base.width;c.height=base.height;const x=c.getContext('2d');
  const tint=col=>{const t=document.createElement('canvas');t.width=c.width;t.height=c.height;const y=t.getContext('2d');y.drawImage(base,0,0);y.globalCompositeOperation='source-in';y.fillStyle=col;y.fillRect(0,0,t.width,t.height);return t};
- const lite=tint('rgb(222,214,200)'),dark=tint('rgb(6,5,4)');x.filter='blur(5px)';x.globalAlpha=.7;x.drawImage(lite,10,-8);x.filter='blur(2px)';x.globalAlpha=1;x.drawImage(dark,0,0);x.drawImage(dark,0,0);
- const L=.4,g=new THREE.PlaneGeometry(L,Math.min(STAMP_D*.95,L*c.height/c.width));g.rotateX(-Math.PI/2);g.rotateY(Math.PI/2); // text runs across the track
- stamps=new THREE.InstancedMesh(g,new THREE.MeshBasicMaterial({map:logoTex(c),transparent:true,opacity:.9,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3,toneMapped:false}),STAMP_N);
+ // a groove pressed into the sand, not paint: a soft shadow on one wall, a sunlit crumbled lip on the other, a darker compacted floor, all in sand tones
+ // thin script strokes are fattened (drawn on a small ring of offsets) so the groove reads from the chase camera
+ const fat=(img,r,dx,dy)=>{for(let k=0;k<12;k++){const t=k/12*Math.PI*2;x.drawImage(img,dx+Math.cos(t)*r,dy+Math.sin(t)*r)}x.drawImage(img,dx,dy)};
+ const lite=tint('rgb(204,196,181)'),dark=tint('rgb(8,7,6)'),floor=tint('rgb(26,24,21)');
+ x.filter='blur(6px)';x.globalAlpha=.7;fat(dark,7,-14,11); // shadowed wall, cast away from the sun
+ x.filter='blur(3px)';x.globalAlpha=.6;fat(lite,6,12,-10); // sunlit lip of pushed-up sand
+ x.filter='blur(1.5px)';x.globalAlpha=.8;fat(floor,6,0,0); // packed floor of the groove
+ x.globalAlpha=.6;fat(dark,3,-4,3);x.filter='none';x.globalAlpha=1;
+ const L=WWID*.94*(1+2*PAD),g=new THREE.PlaneGeometry(L,Math.min(STAMP_D*.95,L*c.height/c.width));g.rotateX(-Math.PI/2);g.rotateY(Math.PI/2); // text runs across the track
+ stamps=new THREE.InstancedMesh(g,new THREE.MeshBasicMaterial({map:logoTex(c),transparent:true,opacity:1,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}),STAMP_N);
  stamps.count=0;stamps.frustumCulled=false;stamps.renderOrder=3;scene.add(stamps)}
 function layStamp(x,z,h){if(!stamps)return;const n=groundN(x,z),f=fwd(h),xa=f.clone().addScaledVector(n,-f.dot(n)).normalize(),za=new THREE.Vector3().crossVectors(xa,n);
  _m.makeBasis(xa.negate(),n,za.negate());_q.setFromRotationMatrix(_m);_m.compose(V3(x,gridH(x,z)+.03,z),_q,V3(1,1,1));stamps.setMatrixAt(stampI%STAMP_N,_m);stampI++;stamps.count=Math.min(STAMP_N,stampI);stamps.instanceMatrix.needsUpdate=true}
 function buildTracks(){buildStamps();const tt=canvasTex(64,32,(x,w,h)=>{x.clearRect(0,0,w,h);x.fillStyle='#fff';for(let i=0;i<4;i++){x.beginPath();x.moveTo(i*16,2);x.lineTo(i*16+9,h/2);x.lineTo(i*16,h-2);x.lineTo(i*16+5,h-2);x.lineTo(i*16+14,h/2);x.lineTo(i*16+5,2);x.fill()}x.globalAlpha=.35;x.fillRect(0,0,w,h)},true);
- const g=new THREE.PlaneGeometry(.34,.19);g.rotateX(-Math.PI/2);
+ const g=new THREE.PlaneGeometry(.34,WWID*.95);g.rotateX(-Math.PI/2); // tread band as wide as the tyre
  tracks=new THREE.InstancedMesh(g,new THREE.MeshBasicMaterial({color:0x000000,alphaMap:tt,transparent:true,opacity:.3,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),TRACK_N);
  tracks.count=0;tracks.frustumCulled=false;tracks.renderOrder=2;scene.add(tracks)}
 const _m=new THREE.Matrix4(),_q=new THREE.Quaternion();
@@ -1001,12 +1008,12 @@ function placeRover(reset){if(reset){const p=LANDER_P.clone();rp.set(p.x,0,p.z);
 function poseRover(dt,snap){if(!rover)return;const f=fwd(rh),r=rgt(rh),hs=[];
  for(const w of RV.wheels){hs.push(surfaceAt(rp.x+f.x*w.x+r.x*w.z,rp.z+f.z*w.x+r.z*w.z))}
  const hf=(hs[0]+hs[3])/2,hr=(hs[2]+hs[5])/2,hl=(hs[0]+hs[1]+hs[2])/3,hR=(hs[3]+hs[4]+hs[5])/3,base=hs.reduce((a,b)=>a+b,0)/6;
- const pt=Math.atan2(hf-hr,1.42),rl=Math.atan2(hl-hR,1.44),k=snap?1:1-Math.exp(-dt*14);
+ const pt=Math.atan2(hf-hr,1.42),rl=Math.atan2(hl-hR,2*WZ),k=snap?1:1-Math.exp(-dt*14);
  pitchS+=(pt-pitchS)*k;rollS+=(rl-rollS)*k;baseS+=(base-baseS)*(snap?1:1-Math.exp(-dt*20));
  rover.position.set(rp.x,baseS,rp.z);rover.rotation.set(rollS,rh,pitchS);
  RV.wheels.forEach((w,i)=>{const exp=baseS+Math.tan(pitchS)*w.x-Math.tan(rollS)*w.z;w.off=clamp(hs[i]-exp,-.16,.16);w.g.position.y=RW+w.off;w.s.rotation.z=-RV.spin[w.z<0?0:1]});
  // rocker-bogie links
- for(let s=0;s<2;s++){const z=s?.72:-.72,zi=s?.6:-.6,W=RV.wheels,o=s*3,piv=V3(-.12,.66,zi),bog=V3(.38,.42+(W[o].off+W[o+1].off)/2,zi);
+ for(let s=0;s<2;s++){const z=s?WZ:-WZ,zi=s?.58:-.58,W=RV.wheels,o=s*3,piv=V3(-.12,.66,zi),bog=V3(.38,.42+(W[o].off+W[o+1].off)/2,zi);
   setSeg(RV.legs[s*5],piv,V3(-.7,RW+W[o+2].off,z));setSeg(RV.legs[s*5+1],piv,bog);setSeg(RV.legs[s*5+2],bog,V3(.72,RW+W[o].off,z));setSeg(RV.legs[s*5+3],bog,V3(0,RW+W[o+1].off,z));setSeg(RV.legs[s*5+4],piv,V3(-.12,.62,zi*1.1))}}
 function integrate(dt,thr,steer,vmax){const tv=thr*(thr<0?1.6:vmax);rv+=clamp(tv-rv,-DEC*dt,(tv>rv&&rv>=0?ACC:DEC)*dt);
  yawRate=steer*1.25*(rv<-.1?-1:1);rh+=yawRate*dt;const f=fwd(rh);rp.addScaledVector(f,rv*dt);
@@ -1018,11 +1025,11 @@ function integrate(dt,thr,steer,vmax){const tv=thr*(thr<0?1.6:vmax);rv+=clamp(tv
   if(u>0&&u<UE&&Math.abs(w)<HW){const pw=HW-Math.abs(w),pu=UE-u;if(pw<pu){const nw=Math.sign(w)||1;rp.x+=RT0.x*nw*pw;rp.z+=RT0.z*nw*pw}else{rp.x+=D0.x*pu;rp.z+=D0.z*pu}bonk(.4)}}
  for(const o of ROCKC){if(!o.big)continue;const dx=rp.x-o.x,dz=rp.z-o.z,R=o.r+.95,d2=dx*dx+dz*dz;if(d2<R*R){const d=Math.sqrt(d2)||1e-3;rp.x=o.x+dx/d*R;rp.z=o.z+dz/d*R;bonk(1,o)}}
  const dc=Math.hypot(rp.x-C0.x,rp.z-C0.z);if(dc>100){rp.x=C0.x+(rp.x-C0.x)*100/dc;rp.z=C0.z+(rp.z-C0.z)*100/dc}
- const ds=rv*dt;RV.spin[0]+=(ds-yawRate*.72*dt)/RW;RV.spin[1]+=(ds+yawRate*.72*dt)/RW;
- if(phase!=='opening'||rp.clone().sub(LANDER_P).dot(D0)>RAMP_U1+.4){trackAcc[0]+=Math.abs(ds-yawRate*.72*dt);trackAcc[1]+=Math.abs(ds+yawRate*.72*dt);
-  for(let s=0;s<2;s++)if(trackAcc[s]>=.3){trackAcc[s]=0;const r=rgt(rh),z=s?.72:-.72;layTrack(rp.x+r.x*z,rp.z+r.z*z,rh)}
-  for(let s=0;s<2;s++){stampAcc[s]+=Math.abs(s?ds+yawRate*.72*dt:ds-yawRate*.72*dt);if(stampAcc[s]>=STAMP_D){stampAcc[s]-=STAMP_D;const r=rgt(rh),z=s?.72:-.72;layStamp(rp.x+r.x*z,rp.z+r.z*z,rh)}}}
- dustCd-=dt;if(Math.abs(rv)>1.4&&dustCd<=0){dustCd=MOBILE?.12:.06;const b=fwd(rh).multiplyScalar(-.75),r=rgt(rh).multiplyScalar(Math.random()<.5?-.72:.72);spawnDust(rp.x+b.x+r.x,gridH(rp.x,rp.z),rp.z+b.z+r.z,.6)}}
+ const ds=rv*dt;RV.spin[0]+=(ds-yawRate*WZ*dt)/RW;RV.spin[1]+=(ds+yawRate*WZ*dt)/RW;
+ if(phase!=='opening'||rp.clone().sub(LANDER_P).dot(D0)>RAMP_U1+.4){trackAcc[0]+=Math.abs(ds-yawRate*WZ*dt);trackAcc[1]+=Math.abs(ds+yawRate*WZ*dt);
+  for(let s=0;s<2;s++)if(trackAcc[s]>=.3){trackAcc[s]=0;const r=rgt(rh),z=s?WZ:-WZ;layTrack(rp.x+r.x*z,rp.z+r.z*z,rh)}
+  for(let s=0;s<2;s++){stampAcc[s]+=Math.abs(s?ds+yawRate*WZ*dt:ds-yawRate*WZ*dt);if(stampAcc[s]>=STAMP_D){stampAcc[s]-=STAMP_D;const r=rgt(rh),z=s?WZ:-WZ;layStamp(rp.x+r.x*z,rp.z+r.z*z,rh)}}}
+ dustCd-=dt;if(Math.abs(rv)>1.4&&dustCd<=0){dustCd=MOBILE?.12:.06;const b=fwd(rh).multiplyScalar(-.75),r=rgt(rh).multiplyScalar(Math.random()<.5?-WZ:WZ);spawnDust(rp.x+b.x+r.x,gridH(rp.x,rp.z),rp.z+b.z+r.z,.6)}}
 // hitting something solid: the rover bounces back; a hard hit on a boulder is a crash (dust, shake, a word on screen)
 let shakeT=0,bonkCd=0;function bonk(k,rock){const v=Math.abs(rv);rv=-rv*.25*k;if(bonkCd>0||v<.6)return;bonkCd=1.2;
  if(rock&&v>1.2){shakeT=.5;beep(90,.25,.16,'sawtooth');for(let i=0;i<10;i++)spawnDust(rock.x+(Math.random()-.5)*rock.r,gridH(rock.x,rock.z),rock.z+(Math.random()-.5)*rock.r,1);
