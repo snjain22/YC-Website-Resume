@@ -1,6 +1,24 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sambhav Nath Jain · AI engineer</title>
+<meta name="description" content="Sambhav Nath Jain, AI engineer: agents, multimodal ML and production LLM systems. Experience, projects, résumé and contact.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sambhav Nath Jain">
+<meta property="og:title" content="Sambhav Nath Jain · AI engineer">
+<meta property="og:description" content="AI engineer building agents and multimodal ML systems. Experience, projects, résumé and contact.">
+<meta property="og:url" content="https://www.snjain.tech/sambhav/mission-control-mockup.html">
+<meta property="og:image" content="https://www.snjain.tech/sambhav/assets/og-card.jpg">
+<meta property="og:image:secure_url" content="https://www.snjain.tech/sambhav/assets/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A spacecraft leaving Earth orbit for the Moon">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sambhav Nath Jain · AI engineer">
+<meta name="twitter:description" content="AI engineer building agents and multimodal ML systems. Experience, projects, résumé and contact.">
+<meta name="twitter:image" content="https://www.snjain.tech/sambhav/assets/og-card.jpg">
+<link rel="canonical" href="https://www.snjain.tech/sambhav/mission-control-mockup.html">
+
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -40,6 +58,7 @@ h1 span{color:var(--dim);font-weight:400}
 @keyframes spin{to{transform:rotate(360deg)}}
 .tip{position:absolute;right:6px;top:36px;width:270px;background:#0a1222ee;border:1px solid var(--cy);border-radius:8px;padding:14px 16px;font-size:13px;line-height:1.5}
 .tip h4{margin:6px 0 2px;font-size:16px;font-weight:500}
+.sat{cursor:pointer;outline:none}.sat .hit{fill:transparent;stroke:none}.sat:hover text,.sat:focus-visible text{fill:#e6f0ff}.sat .sel{fill:none;stroke:var(--amb);stroke-width:1.6;opacity:0;transition:opacity .2s}.sat.on .sel{opacity:1}.sat.on text{fill:var(--amb)!important}.tip .hint{font-family:var(--mono);font-size:10.5px;color:#7d8fa8;margin-top:10px;letter-spacing:.06em}.tip .lks{margin-top:10px}.tip{transition:opacity .18s}.tip.fade{opacity:.25}
 .tip .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .tag{font-family:var(--mono);font-size:10.5px;padding:3px 7px;border:1px solid var(--line2);border-radius:4px;color:var(--cy2)}
 .tele{border-bottom:1px solid var(--line);background:#060a15}
@@ -71,6 +90,7 @@ section{padding:96px 0;border-bottom:1px solid var(--line);position:relative}
 .pl .top{display:flex;justify-content:space-between}
 .pl h3{margin:0;font-size:20px;font-weight:500}
 .pl p{margin:0;color:#aebccf;line-height:1.55;font-size:14.5px;flex:1}
+.lk{font-family:var(--mono);font-size:11.5px;color:var(--cy);text-decoration:none;border:1px solid var(--line2);border-radius:5px;padding:5px 9px;display:inline-flex;gap:6px;align-items:center;transition:border-color .15s,background .15s}.lk:hover{border-color:var(--cy);background:rgba(56,189,248,.08)}.lks{display:flex;flex-wrap:wrap;gap:8px}.mlinks{margin-top:18px}.pl .lks{margin-top:auto}
 .pl .metric{font-family:var(--mono);font-size:12px;color:var(--grn);border-top:1px dashed var(--line);padding-top:12px}
 .sys{display:grid;grid-template-columns:1fr 1.3fr;gap:20px}
 .gauges{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -147,11 +167,13 @@ footer .wrap{flex-direction:column;gap:8px}}
 <g class="sat"><circle cx="250" cy="210" r="4" fill="#4ade80"/><text x="162" y="206" style="fill:#4ade80">RAG KB</text></g>
 </svg>
 <div class="tip">
-<div class="lbl" style="color:var(--cy)">● SATELLITE LOCKED</div>
-<h4>Technical Lead · Al Mada</h4>
-<div class="dim" style="font-size:12.5px">Aug 2026 – present · Freelance</div>
-<div style="margin-top:8px;color:#b8c6d8">Leading 5 engineers on a multi-tenant WhatsApp AI agent that books restaurant tables.</div>
-<div class="tags"><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Gemini</span><span class="tag">WhatsApp API</span></div>
+<div class="lbl" style="color:var(--cy)" id="tipk">● SATELLITE LOCKED</div>
+<h4 id="tiph">Technical Lead · Al Mada</h4>
+<div class="dim" style="font-size:12.5px" id="tipw">Aug 2026 – present · Freelance</div>
+<div style="margin-top:8px;color:#b8c6d8" id="tipd">Leading 5 engineers on a multi-tenant WhatsApp AI agent that books restaurant tables.</div>
+<div class="tags" id="tipt"><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Gemini</span><span class="tag">WhatsApp API</span></div>
+<div class="lks" id="tipl"></div>
+<div class="hint" id="tiphint">TAP ANY SATELLITE TO LOCK ON</div>
 </div>
 </div>
 </div></header>
@@ -178,7 +200,7 @@ footer .wrap{flex-direction:column;gap:8px}}
 <div class="dim mono" id="mdate" style="font-size:12px">AUG 2026 – PRESENT · KUWAIT</div>
 <ul id="mbul"></ul>
 <div class="chips" id="mchips" style="margin-top:16px"></div>
-</div>
+<div class="lks mlinks" id="mlinks"></div>
 </div>
 <div class="mlist">
 <div class="mrow on" data-m="0" tabindex="0" role="button" aria-pressed="true"><div class="patch">AM</div><div><div class="t">Al Mada</div><div class="s">Technical Lead</div></div><span class="mono amb" style="font-size:11px">LIVE</span></div>
@@ -192,12 +214,12 @@ footer .wrap{flex-direction:column;gap:8px}}
 <section id="payloads"><div class="wrap">
 <div class="sh"><div><div class="lbl">02 · Deployed payloads</div><h2>Things I've shipped</h2></div><p>Systems that made it to orbit, with the numbers that matter.</p></div>
 <div class="pgrid">
-<div class="pl"><div class="top"><span class="lbl">PL-01 · Agent</span><span class="mono grn" style="font-size:11px">● LIVE</span></div><h3>WhatsApp booking agent</h3><p>Multi-tenant conversational agent that takes restaurant reservations end to end on WhatsApp.</p><div class="chips"><span class="tag">FastAPI</span><span class="tag">Gemini</span><span class="tag">Postgres</span></div><div class="metric">5-person team · multi-tenant</div></div>
+<div class="pl"><div class="top"><span class="lbl">PL-01 · Agent</span><span class="mono grn" style="font-size:11px">● LIVE</span></div><h3>WhatsApp booking agent</h3><p>Multi-tenant conversational agent that takes restaurant reservations end to end on WhatsApp.</p><div class="chips"><span class="tag">FastAPI</span><span class="tag">Gemini</span><span class="tag">Postgres</span></div><div class="metric">5-person team · multi-tenant</div><div class="lks"><a class="lk" href="https://q8tly.com/reservations/" target="_blank" rel="noopener">Q8tly · live product ↗</a><a class="lk" href="https://almadakw.com/" target="_blank" rel="noopener">Al Mada ↗</a></div></div>
 <div class="pl"><div class="top"><span class="lbl">PL-02 · Persona</span><span class="mono grn" style="font-size:11px">● LIVE</span></div><h3>Anna Kristina for Zach AI</h3><p>Multi-agent AI persona with long-term memory, modelled on a creator's voice and coaching style.</p><div class="chips"><span class="tag">Multi-agent</span><span class="tag">Memory</span><span class="tag">LLMs</span></div><div class="metric">300+ users</div></div>
-<div class="pl"><div class="top"><span class="lbl">PL-03 · Vision</span><span class="mono dim" style="font-size:11px">● PROD</span></div><h3>Underwriting CV pipeline</h3><p>Multimodal pipeline at HyperVerge for business classification (NAICS/SIC) and shop-image understanding.</p><div class="chips"><span class="tag">VLMs</span><span class="tag">OCR</span><span class="tag">Python</span></div><div class="metric">Shipped to production</div></div>
-<div class="pl"><div class="top"><span class="lbl">PL-04 · Enterprise</span><span class="mono dim" style="font-size:11px">● DONE</span></div><h3>Copilot agents at Alshaya</h3><p>Azure OpenAI and SharePoint automation, Copilot Studio agents with a Power Apps front end, AI Foundry multi-agent MVP.</p><div class="chips"><span class="tag">Azure OpenAI</span><span class="tag">Copilot Studio</span></div><div class="metric">Jira analysis time −90%</div></div>
-<div class="pl"><div class="top"><span class="lbl">PL-05 · Flight</span><span class="mono dim" style="font-size:11px">● DONE</span></div><h3>GPS-denied navigation</h3><p>SITL simulation for VTOL UAVs and a navigation algorithm for flight without GPS at Raphe mPhibr.</p><div class="chips"><span class="tag">SITL</span><span class="tag">Autopilot</span><span class="tag">Linux</span></div><div class="metric">Unified test tooling</div></div>
-<div class="pl"><div class="top"><span class="lbl">PL-06 · Research</span><span class="mono dim" style="font-size:11px">● DONE</span></div><h3>Large Action Model</h3><p>Natural-language control of phone actions (Wi-Fi, SMS) for Samsung PRISM, comparing on-device Gemma-2B (LoRA) with a Llama 3.3 70B cloud agent.</p><div class="chips"><span class="tag">Gemma-2B</span><span class="tag">LoRA</span><span class="tag">Llama 3.3 70B</span></div><div class="metric">First-author paper · CRC Press</div></div>
+<div class="pl"><div class="top"><span class="lbl">PL-03 · Vision</span><span class="mono dim" style="font-size:11px">● PROD</span></div><h3>Underwriting CV pipeline</h3><p>Multimodal pipeline at HyperVerge for business classification (NAICS/SIC) and shop-image understanding.</p><div class="chips"><span class="tag">VLMs</span><span class="tag">OCR</span><span class="tag">Python</span></div><div class="metric">Shipped to production</div><div class="lks"><a class="lk" href="https://hyperverge.co/" target="_blank" rel="noopener">HyperVerge ↗</a></div></div>
+<div class="pl"><div class="top"><span class="lbl">PL-04 · Enterprise</span><span class="mono dim" style="font-size:11px">● DONE</span></div><h3>Copilot agents at Alshaya</h3><p>Azure OpenAI and SharePoint automation, Copilot Studio agents with a Power Apps front end, AI Foundry multi-agent MVP.</p><div class="chips"><span class="tag">Azure OpenAI</span><span class="tag">Copilot Studio</span></div><div class="metric">Jira analysis time −90%</div><div class="lks"><a class="lk" href="https://www.alshaya.com/" target="_blank" rel="noopener">Alshaya ↗</a></div></div>
+<div class="pl"><div class="top"><span class="lbl">PL-05 · Flight</span><span class="mono dim" style="font-size:11px">● DONE</span></div><h3>GPS-denied navigation</h3><p>SITL simulation for VTOL UAVs and a navigation algorithm for flight without GPS at Raphe mPhibr.</p><div class="chips"><span class="tag">SITL</span><span class="tag">Autopilot</span><span class="tag">Linux</span></div><div class="metric">Unified test tooling</div><div class="lks"><a class="lk" href="https://www.raphemphibr.com/" target="_blank" rel="noopener">Raphe mPhibr ↗</a></div></div>
+<div class="pl"><div class="top"><span class="lbl">PL-06 · Research</span><span class="mono dim" style="font-size:11px">● DONE</span></div><h3>Large Action Model</h3><p>Natural-language control of phone actions (Wi-Fi, SMS) for Samsung PRISM, comparing on-device Gemma-2B (LoRA) with a Llama 3.3 70B cloud agent.</p><div class="chips"><span class="tag">Gemma-2B</span><span class="tag">LoRA</span><span class="tag">Llama 3.3 70B</span></div><div class="metric">First-author paper · CRC Press</div><div class="lks"><a class="lk" href="https://www.taylorfrancis.com/chapters/edit/10.1201/9781003773504-13/automation-android-based-actions-using-large-action-models-sambhav-nath-jain-jason-shaun-dmello-rudra-patel-mamatha-balachandra-roshan-david-jathanna-sharmila-mani-piyush-agrawal" target="_blank" rel="noopener">Read the paper ↗</a><a class="lk" href="https://research.samsung.com/sri-b" target="_blank" rel="noopener">Samsung R&amp;D ↗</a></div></div>
 </div></div></section>
 
 <section id="systems"><div class="wrap">
@@ -221,8 +243,8 @@ footer .wrap{flex-direction:column;gap:8px}}
 <section id="ground"><div class="wrap">
 <div class="sh"><div><div class="lbl">04 · Ground station</div><h2>Where the work lives</h2></div><p>Code, research and the full résumé.</p></div>
 <div class="ground">
-<a class="card" href="https://github.com/snjain22" target="_blank" rel="noopener" style="display:block;color:inherit;text-decoration:none"><div class="lbl">Code · github.com/snjain22</div><div style="margin-top:12px;font-weight:500">Projects, experiments and the source of this site.</div><div class="dim mono" style="font-size:12px;margin-top:8px">Open GitHub ↗</div></a>
-<div class="card"><div class="lbl">Research · CRC Press 2026</div><div style="margin-top:12px;font-weight:500">First-author paper on a Large Action Model: on-device Gemma-2B versus a Llama 3.3 70B cloud agent.</div><div class="dim mono" style="font-size:12px;margin-top:8px">Taylor &amp; Francis</div></div>
+<a class="card" href="https://github.com/snjain22" target="_blank" rel="noopener" style="display:block;color:inherit;text-decoration:none"><div class="lbl">Code · github.com/snjain22</div><div style="margin-top:12px;font-weight:500">Projects, experiments and the source of this site.</div><div class="dim mono" style="font-size:12px;margin-top:8px">Open GitHub ↗ · includes the RAG Personal Knowledge Assistant</div></a>
+<a class="card" href="https://www.taylorfrancis.com/chapters/edit/10.1201/9781003773504-13/automation-android-based-actions-using-large-action-models-sambhav-nath-jain-jason-shaun-dmello-rudra-patel-mamatha-balachandra-roshan-david-jathanna-sharmila-mani-piyush-agrawal" target="_blank" rel="noopener" style="display:block;color:inherit;text-decoration:none"><div class="lbl">Research · CRC Press 2026</div><div style="margin-top:12px;font-weight:500">“Automation of Android-based actions using large action models”, first author, in Connecting Intelligence (Taylor &amp; Francis).</div><div class="dim mono" style="font-size:12px;margin-top:8px">Read the paper ↗</div></a>
 </div></div></section>
 
 <section id="comms"><div class="wrap">
@@ -247,13 +269,13 @@ footer .wrap{flex-direction:column;gap:8px}}
 
 <script>
 const MIS=[
- {lbl:'● Active mission',live:1,t:'Technical Lead (Freelance) · Al Mada',d:'AUG 2026 – PRESENT · KUWAIT',b:['Lead a freelance team of 5 engineers building a multi-tenant WhatsApp AI reservation agent that takes restaurant bookings 24/7 in Arabic and English.','Own the architecture, delivery and client relationship; broke the product into tickets and unblocked the team through to the first restaurant pilot.','Set up a reviewed pull-request workflow and an automated suite of ~900 tests, with AI coding agents in separate implement and verify stages.','Designed hosting for ~100 clients (PostgreSQL, Docker on DigitalOcean) on the Meta WhatsApp Cloud API, with LLM fallback across Gemini and OpenAI.'],c:['FastAPI','PostgreSQL','Docker','DigitalOcean','Gemini','OpenAI']},
- {lbl:'Mission log · 02',t:'Machine Learning Engineer Intern · HyperVerge',d:'AUG 2025 – JUN 2026 · BANGALORE',b:['Built a 0-to-1 business classification system for US enterprise clients, predicting NAICS/SIC codes with multimodal LLMs and web intelligence across 6+ data sources.','Built a production computer vision pipeline for merchant categorisation and multilingual text extraction from shop images, for real-time small-business lending decisions.','Used ML evaluation frameworks to measure accuracy and output quality before release.'],c:['Python','LLMs','Gemini (Vertex AI)','Computer Vision','ML Evaluation']},
- {lbl:'Mission log · 03',t:'Data, Analytics & AI Intern · M.H. Alshaya',d:'MAY 2025 – JUN 2025 · KUWAIT CITY',b:['Deployed SharePoint document automation with GPT-4 on Azure OpenAI for instant summarisation and indexing of enterprise files.','Built Copilot agents in Copilot Studio with a Power Apps front end, so business users could query company knowledge in plain language.','Prototyped multi-agent orchestration in Azure AI Foundry, and automated Jira ticket analysis with AI, cutting analysis time by 90%.'],c:['Azure OpenAI','AI Foundry','Copilot Studio','Power Apps','SharePoint']},
- {lbl:'Mission log · 04',t:'Software Research Intern · Raphe mPhibr',d:'JUN 2025 – JUL 2025 · NOIDA',b:['Developed a SITL simulation environment linking 3D simulation software with proprietary UAV autopilots, for VTOL testing, mission planning and pilot training.','Designed a GPS-independent navigation algorithm for autonomous flight in GPS-denied zones, with seamless mode transitions.','Consolidated several actuator testing tools into one flight-planning application, reducing test time; recognised by senior management.'],c:['SITL','UAV autopilots','VTOL','Navigation']},
- {lbl:'Mission log · 05',t:'Samsung PRISM Research · Samsung R&D Institute India',d:'JUN 2024 – FEB 2025 · REMOTE',b:['Built a Large Action Model that runs Android actions (Wi-Fi and Bluetooth toggles, sending SMS) from natural-language prompts.','Compared an offline Gemma-2B model fine-tuned with LoRA against an online Llama 3.3 70B tool-calling agent, weighing privacy, performance and network dependency.','First-author paper: “Automation of Android-based actions using large action models”, Connecting Intelligence, CRC Press (Taylor & Francis), 2026.'],c:['Java','Python','Gemma-2B (LoRA)','Llama 3.3 70B','Tool calling']}];
+ {lbl:'● Active mission',live:1,t:'Technical Lead (Freelance) · Al Mada',d:'AUG 2026 – PRESENT · KUWAIT',b:['Lead a freelance team of 5 engineers building a multi-tenant WhatsApp AI reservation agent that takes restaurant bookings 24/7 in Arabic and English.','Own the architecture, delivery and client relationship; broke the product into tickets and unblocked the team through to the first restaurant pilot.','Set up a reviewed pull-request workflow and an automated suite of ~900 tests, with AI coding agents in separate implement and verify stages.','Designed hosting for ~100 clients (PostgreSQL, Docker on DigitalOcean) on the Meta WhatsApp Cloud API, with LLM fallback across Gemini and OpenAI.'],c:['FastAPI','PostgreSQL','Docker','DigitalOcean','Gemini','OpenAI'],l:[["Q8tly reservations · live ↗", "https://q8tly.com/reservations/"], ["Al Mada ↗", "https://almadakw.com/"]]},
+ {lbl:'Mission log · 02',t:'Machine Learning Engineer Intern · HyperVerge',d:'AUG 2025 – JUN 2026 · BANGALORE',b:['Built a 0-to-1 business classification system for US enterprise clients, predicting NAICS/SIC codes with multimodal LLMs and web intelligence across 6+ data sources.','Built a production computer vision pipeline for merchant categorisation and multilingual text extraction from shop images, for real-time small-business lending decisions.','Used ML evaluation frameworks to measure accuracy and output quality before release.'],c:['Python','LLMs','Gemini (Vertex AI)','Computer Vision','ML Evaluation'],l:[["HyperVerge ↗", "https://hyperverge.co/"]]},
+ {lbl:'Mission log · 03',t:'Data, Analytics & AI Intern · M.H. Alshaya',d:'MAY 2025 – JUN 2025 · KUWAIT CITY',b:['Deployed SharePoint document automation with GPT-4 on Azure OpenAI for instant summarisation and indexing of enterprise files.','Built Copilot agents in Copilot Studio with a Power Apps front end, so business users could query company knowledge in plain language.','Prototyped multi-agent orchestration in Azure AI Foundry, and automated Jira ticket analysis with AI, cutting analysis time by 90%.'],c:['Azure OpenAI','AI Foundry','Copilot Studio','Power Apps','SharePoint'],l:[["M.H. Alshaya ↗", "https://www.alshaya.com/"]]},
+ {lbl:'Mission log · 04',t:'Software Research Intern · Raphe mPhibr',d:'JUN 2025 – JUL 2025 · NOIDA',b:['Developed a SITL simulation environment linking 3D simulation software with proprietary UAV autopilots, for VTOL testing, mission planning and pilot training.','Designed a GPS-independent navigation algorithm for autonomous flight in GPS-denied zones, with seamless mode transitions.','Consolidated several actuator testing tools into one flight-planning application, reducing test time; recognised by senior management.'],c:['SITL','UAV autopilots','VTOL','Navigation'],l:[["Raphe mPhibr ↗", "https://www.raphemphibr.com/"]]},
+ {lbl:'Mission log · 05',t:'Samsung PRISM Research · Samsung R&D Institute India',d:'JUN 2024 – FEB 2025 · REMOTE',b:['Built a Large Action Model that runs Android actions (Wi-Fi and Bluetooth toggles, sending SMS) from natural-language prompts.','Compared an offline Gemma-2B model fine-tuned with LoRA against an online Llama 3.3 70B tool-calling agent, weighing privacy, performance and network dependency.','First-author paper: “Automation of Android-based actions using large action models”, Connecting Intelligence, CRC Press (Taylor & Francis), 2026.'],c:['Java','Python','Gemma-2B (LoRA)','Llama 3.3 70B','Tool calling'],l:[["Read the paper ↗", "https://www.taylorfrancis.com/chapters/edit/10.1201/9781003773504-13/automation-android-based-actions-using-large-action-models-sambhav-nath-jain-jason-shaun-dmello-rudra-patel-mamatha-balachandra-roshan-david-jathanna-sharmila-mani-piyush-agrawal"], ["Samsung R&D Institute India ↗", "https://research.samsung.com/sri-b"]]}];
 const $m=id=>document.getElementById(id),esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);let curM=-1;
-function showM(k,anim){if(k===curM)return;curM=k;const m=MIS[k],card=$m('mcard'),fill=()=>{$m('mlbl').textContent=m.lbl;$m('mlbl').style.color=m.live?'var(--amb)':'var(--cy)';$m('mttl').textContent=m.t;$m('mdate').textContent=m.d;$m('mbul').innerHTML=m.b.map(x=>'<li>'+esc(x)+'</li>').join('');$m('mchips').innerHTML=m.c.map(x=>'<span class="tag">'+esc(x)+'</span>').join('');card.classList.remove('sw')};
+function showM(k,anim){if(k===curM)return;curM=k;const m=MIS[k],card=$m('mcard'),fill=()=>{$m('mlbl').textContent=m.lbl;$m('mlbl').style.color=m.live?'var(--amb)':'var(--cy)';$m('mttl').textContent=m.t;$m('mdate').textContent=m.d;$m('mbul').innerHTML=m.b.map(x=>'<li>'+esc(x)+'</li>').join('');$m('mchips').innerHTML=m.c.map(x=>'<span class="tag">'+esc(x)+'</span>').join('');$m('mlinks').innerHTML=(m.l||[]).map(x=>'<a class="lk" href="'+x[1]+'" target="_blank" rel="noopener">'+esc(x[0])+'</a>').join('');card.classList.remove('sw')};
  document.querySelectorAll('.mrow').forEach(r=>{const on=+r.dataset.m===k;r.classList.toggle('on',on);r.setAttribute('aria-pressed',on)});document.querySelectorAll('.tp').forEach(p=>p.classList.toggle('on',+p.dataset.m===k));
  if(anim){card.classList.add('sw');setTimeout(fill,160)}else fill()}
 document.querySelectorAll('.mrow,.tp').forEach(el=>{const go=()=>showM(+el.dataset.m,1);el.addEventListener('click',go);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
@@ -267,5 +289,42 @@ showM(0,0);
 (()=>{const tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'');const v=/^Asia\/(Kolkata|Calcutta)$/.test(tz)?'India':'Kuwait',o=v==='India'?'Kuwait':'India';
 document.querySelectorAll('[data-cv]').forEach(a=>{a.href='assets/resume/Sambhav_Jain_Resume_'+v+'.pdf';a.download='Sambhav_Jain_Resume.pdf'});
 document.querySelectorAll('[data-cv-alt]').forEach(a=>{a.href='assets/resume/Sambhav_Jain_Resume_'+o+'.pdf';a.download='Sambhav_Jain_Resume_'+o+'.pdf';const t=a.querySelector('[data-cv-alt-t]');if(t)t.textContent=o+' version ↓'});})();
+</script>
+<script>
+(()=>{const SAT=[
+{h:'Technical Lead · Al Mada',w:'Aug 2026 – present · Freelance · Kuwait',d:'Leading 5 engineers on a multi-tenant WhatsApp AI agent that books restaurant tables 24/7 in Arabic and English.',t:['FastAPI','PostgreSQL','Gemini','WhatsApp API'],l:[['Q8tly reservations · live ↗','https://q8tly.com/reservations/'],['Al Mada ↗','https://almadakw.com/']]},
+{h:'ML Engineer Intern · HyperVerge',w:'Aug 2025 – Jun 2026 · Bangalore',d:'Built a 0-to-1 business classifier predicting NAICS/SIC codes with multimodal LLMs across 6+ data sources, plus a production vision pipeline for small-business lending.',t:['Multimodal LLMs','Computer Vision','Python'],l:[['HyperVerge ↗','https://hyperverge.co/']]},
+{h:'Data, Analytics & AI Intern · M.H. Alshaya',w:'May – Jun 2025 · Kuwait City',d:'GPT-4 SharePoint automation on Azure OpenAI, Copilot Studio agents with a Power Apps front end, and AI Jira analysis that cut analysis time by 90%.',t:['Azure OpenAI','Copilot Studio','AI Foundry'],l:[['Alshaya ↗','https://www.alshaya.com/']]},
+{h:'Software Research Intern · Raphe mPhibr',w:'Jun – Jul 2025 · Noida',d:'Built a SITL simulation environment for VTOL autopilot testing and a navigation algorithm for GPS-denied flight.',t:['SITL','VTOL','Navigation'],l:[['Raphe mPhibr ↗','https://www.raphemphibr.com/']]},
+{h:'Samsung PRISM · Large Action Model',w:'Jun 2024 – Feb 2025 · Samsung R&D Institute India',d:'A model that carries out phone actions (Wi-Fi, Bluetooth, SMS) from plain-language prompts. First-author paper, CRC Press 2026.',t:['Llama 70B','Tool calling','Android'],l:[['Read the paper ↗','https://www.taylorfrancis.com/chapters/edit/10.1201/9781003773504-13/automation-android-based-actions-using-large-action-models-sambhav-nath-jain-jason-shaun-dmello-rudra-patel-mamatha-balachandra-roshan-david-jathanna-sharmila-mani-piyush-agrawal'],['Samsung R&D ↗','https://research.samsung.com/sri-b']]},
+{h:'"Anna Kristina" AI persona · Zach AI',w:'2026 · Freelance',d:'Multi-agent conversational persona with long-term memory and safety routing; 300+ users and 50–70 daily actives in beta.',t:['Pydantic AI','Qdrant','FastAPI','AWS/GCP'],l:[]},
+{h:'RAG Personal Knowledge Assistant',w:'2025 · Project',d:'Question answering over your own documents with FAISS search, source citations, and OpenAI or local Ollama models.',t:['LangChain','FAISS','Streamlit'],l:[['GitHub ↗','https://github.com/snjain22/Personal-Knowledge-Assistant']]}];
+const orb=document.querySelector('.orbit'),tip=orb&&orb.querySelector('.tip');if(!tip)return;
+const sats=[...orb.querySelectorAll('.sat')],q=id=>document.getElementById(id),esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let cur=-1,user=false,timer=null,locked=-1,hov=false;const canHover=matchMedia('(hover:hover)').matches;
+sats.forEach((g,i)=>{const c=g.querySelector('circle'),cx=c.getAttribute('cx'),cy=c.getAttribute('cy'),r=+c.getAttribute('r'),NS='http://www.w3.org/2000/svg';
+ const sel=document.createElementNS(NS,'circle');sel.setAttribute('class','sel');sel.setAttribute('cx',cx);sel.setAttribute('cy',cy);sel.setAttribute('r',r+7);g.appendChild(sel);
+ const hit=document.createElementNS(NS,'circle');hit.setAttribute('class','hit');hit.setAttribute('cx',cx);hit.setAttribute('cy',cy);hit.setAttribute('r',Math.max(22,r+14));g.appendChild(hit);
+ g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',SAT[i].h);
+ const pick=e=>{e&&e.preventDefault();user=true;clearInterval(timer);locked=i;cur=-1;show(i)};
+ g.addEventListener('click',pick);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')pick(e)});
+ });
+function show(i){if(i===cur)return;cur=i;const m=SAT[i];sats.forEach((g,j)=>g.classList.toggle('on',j===i));tip.classList.add('fade');
+ if(getComputedStyle(tip).position==='absolute'){const o=orb.getBoundingClientRect(),r=sats[i].querySelector('circle').getBoundingClientRect(),x=r.left+r.width/2-o.left,y=r.top+r.height/2-o.top;
+  setTimeout(()=>{tip.style.left=x>o.width/2?'6px':'auto';tip.style.right=x>o.width/2?'auto':'6px';tip.style.top=y>o.height/2?'20px':'auto';tip.style.bottom=y>o.height/2?'auto':'20px'},140)}
+ setTimeout(()=>{q('tipk').textContent=hov&&!(user&&i===locked)?'● SATELLITE IN VIEW':user?'● SATELLITE LOCKED':'● SCANNING · '+(i+1)+'/'+SAT.length;q('tiph').textContent=m.h;q('tipw').textContent=m.w;q('tipd').textContent=m.d;
+  q('tipt').innerHTML=m.t.map(x=>'<span class="tag">'+esc(x)+'</span>').join('');q('tipl').innerHTML=m.l.map(x=>'<a class="lk" href="'+x[1]+'" target="_blank" rel="noopener">'+esc(x[0])+'</a>').join('');
+  q('tiphint').textContent=user?'TAP ANOTHER SATELLITE · TAP EMPTY SPACE TO RESUME SCAN':'TAP ANY SATELLITE TO LOCK ON';tip.classList.remove('fade')},140)}
+const auto=()=>{clearInterval(timer);timer=setInterval(()=>{if(!user&&!hov&&!document.hidden)show((cur+1)%SAT.length)},5000)};
+orb.querySelector('svg').addEventListener('click',e=>{if(!e.target.closest('.sat')&&user){user=false;locked=-1;const c=cur;cur=-1;show(c);auto()}});
+let pt=null,hi=-1;const svg=orb.querySelector('svg');
+if(canHover){svg.addEventListener('mousemove',e=>{pt=[e.clientX,e.clientY]});svg.addEventListener('mouseleave',()=>{pt=null});
+ setInterval(()=>{let i=-1;if(pt){const el=document.elementFromPoint(pt[0],pt[1]),g=el&&el.closest&&el.closest('.orbit .sat');i=g?sats.indexOf(g):-1}
+  if(i===hi)return;hi=i;svg.style.cursor=i>=0?'pointer':'';
+  if(i>=0){hov=true;show(i)}else{hov=false;if(user){if(locked>=0&&cur!==locked)show(locked)}else auto()}},100)}
+// the orbit keeps turning: keep the card on the side away from the satellite it describes
+setInterval(()=>{if(cur>=0&&getComputedStyle(tip).position==='absolute'){const o=orb.getBoundingClientRect(),r=sats[cur].querySelector('circle').getBoundingClientRect(),x=r.left+r.width/2-o.left,y=r.top+r.height/2-o.top;
+ tip.style.left=x>o.width/2?'6px':'auto';tip.style.right=x>o.width/2?'auto':'6px';tip.style.top=y>o.height/2?'20px':'auto';tip.style.bottom=y>o.height/2?'auto':'20px'}},1500);
+show(0);auto()})();
 </script>
 </body></html>

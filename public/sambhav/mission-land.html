@@ -305,7 +305,7 @@ const MOBILE=matchMedia('(max-width:820px),(pointer:coarse)').matches;
 if(SHELL)document.documentElement.classList.add('shell');if(MOBILE)document.body.classList.add('touch');
 // ---------------- journey shell contract: events out, autopilot command in ----------------
 const EVLOG=[];
-const post=m=>{EVLOG.push(m);if(parent!==window)parent.postMessage(Object.assign({snj:1},m),'*')};
+let SILENT=false;const post=m=>{EVLOG.push(m);if(SILENT&&/^(score|unlock|phase|ap|checkpoint)$/.test(m.ev))return;if(parent!==window)parent.postMessage(Object.assign({snj:1},m),'*')};
 // seamless journey (handoff-contract.md): standby preload, handoff in from Orbit, handoff out to Rove
 const HO={pending:null,done:false,liveWait:false,frozen:false,apPending:undefined,inState:null,out:null};
 addEventListener('message',e=>{const d=e.data;if(!d||!d.snj)return;
@@ -953,6 +953,7 @@ async function boot(){line('<span class="cy">ACT 2 · LANDER GUIDANCE · OPERATO
  if(SKIP){$('loader').style.display='none';if(AUTO_Q&&!STANDBY)setAuto(true,'url');
   if(STANDBY){standby();return}
   if(MANUAL_T){$('hud').style.opacity=1;orbiter.visible=false;pos.copy(hoverPoint());vel.set(0,0,0);q.identity();applyAtt();camPos.copy(pos).add(V3(0,18,30));camLook.copy(pos);setStage(2);enterS3()}else startMission();
+  if(Q.get('from')==='fine')skipToFine();
   fastForward();
   return}
  phase='brief';openBrief(false)}
@@ -962,6 +963,10 @@ let navigatedAway=false;
 let fillL=null;function craftFill(){if(!fillL){fillL=new THREE.PointLight(0xd6e2ff,0,0,2);scene.add(fillL)}const on=phase==='orbit'||phase==='standby'||phase==='sep';
  fillL.intensity+=((on?FILL_I*(phase==='orbit'?1-.75*ORB.up:phase==='sep'?.25:1):0)-fillL.intensity)*(phase==='standby'?1:.05);fillL.position.copy(camera.position).add(V3(0,4,0))}
 const FILL_I=+Q.get('fill')||160;
+// resume at the fine-braking checkpoint: fly the release and rough braking instantly on autopilot, silently
+// (the shell already restored the score and unlocks saved at this checkpoint), then hand back the visitor's own mode
+function skipToFine(){const want=auto;FASTING=SILENT=true;auto=true;let sn=performance.now();for(let i=0;i<30*90&&phase!=='s2';i++){sn+=1000/30;update(1/30,sn)}
+ for(let i=0;i<20;i++){sn+=1000/30;update(1/30,sn)}auto=want;syncAutoUI();FASTING=SILENT=false;toast('Resumed at <b>fine braking</b>',2600);console.info('[land] resumed at fine braking, phase',phase,'t='+simT.toFixed(1))}
 function fastForward(){const F=+Q.get('fast')||0;if(!F)return;FASTING=true;let sn=performance.now();for(let i=0;i<F*30;i++){sn+=1000/30;update(1/30,sn);if(navigatedAway)break}FASTING=false;console.info('[land] fast-forward done',phase,'stage',stage,'t='+simT.toFixed(1))}
 // ---------------- seamless journey ----------------
 // standby: the world is built; pose the arrival shot, render ONE frame, stop the loop, stay silent until the handoff
@@ -1044,7 +1049,7 @@ function update(dt,now){const t=now/1000;
   setMode(auto?'AUTOPILOT · SEPARATION':'GUIDANCE · SEPARATION',auto?'auto':'')}
  else if(phase==='s1'){ // gravity turn: thrust against the velocity
   thrustV=guideAccel().add(V3(0,G,0));
-  if(ph>=S1T){phase='s2';phT=simT;setStage(2);const hp=hoverPoint();S2T=feasT(hp.y-pos.y,vel.y,0,8);eguide(hp,V3(0,0,0),S2T,'hover');unlock(1,300,()=>pos.clone())}
+  if(ph>=S1T){phase='s2';phT=simT;setStage(2);const hp=hoverPoint();S2T=feasT(hp.y-pos.y,vel.y,0,8);eguide(hp,V3(0,0,0),S2T,'hover');unlock(1,300,()=>pos.clone());post({ev:'checkpoint',id:'fine'})}
   setMode(auto?'AUTOPILOT · ROUGH BRAKING':'GUIDANCE · ROUGH BRAKING',auto?'auto':'')}
  else if(phase==='s2'){thrustV=guideAccel().add(V3(0,G,0));if(ph>=S2T+.3&&((pos.distanceTo(hoverPoint())<4&&vel.length()<1.5&&V3(0,1,0).applyQuaternion(q).y>.97)||ph>=S2T+5))enterS3();setMode(auto?'AUTOPILOT · FINE BRAKING':'GUIDANCE · FINE BRAKING',auto?'auto':'')}
  else if(phase==='s3'||phase==='s4'){

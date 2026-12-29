@@ -6,6 +6,23 @@
 <title>Earth to Moon · Sambhav Nath Jain, AI engineer</title>
 <meta name="description" content="Sambhav Nath Jain, AI engineer. Fly a career from Earth orbit to the lunar surface, or read the résumé.">
 <link rel="icon" href="assets/logo-sambhav-white.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sambhav Nath Jain">
+<meta property="og:title" content="Sambhav Nath Jain · AI engineer">
+<meta property="og:description" content="Fly my career from Earth orbit to the Moon, or read the résumé. AI engineer building agents and multimodal ML systems.">
+<meta property="og:url" content="https://www.snjain.tech/sambhav">
+<meta property="og:image" content="https://www.snjain.tech/sambhav/assets/og-card.jpg">
+<meta property="og:image:secure_url" content="https://www.snjain.tech/sambhav/assets/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A spacecraft leaving Earth orbit for the Moon">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sambhav Nath Jain · AI engineer">
+<meta name="twitter:description" content="Fly my career from Earth orbit to the Moon, or read the résumé. AI engineer building agents and multimodal ML systems.">
+<meta name="twitter:image" content="https://www.snjain.tech/sambhav/assets/og-card.jpg">
+<link rel="canonical" href="https://www.snjain.tech/sambhav">
+
 <style>
 :root{--bar:56px;--mono:ui-monospace,"JetBrains Mono",Menlo,monospace;--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
  --ink:#e6f1ff;--dim:#8fa3bf;--line:#1f2f48;--sky:#7dd3fc;--amber:#f59e0b;--good:#4ade80}
@@ -95,6 +112,18 @@ button,a{font:inherit;color:inherit}
 /* ---------- intro + debrief ---------- */
 .screen{position:fixed;inset:0;z-index:45;display:none;overflow:auto;background:radial-gradient(1200px 700px at 70% 20%,#0d1d38 0%,#02050b 60%)}
 .screen.on{display:block}
+#res .wrap{max-width:620px;padding-top:calc(var(--bar) + 56px)}
+#res h1{font:600 clamp(26px,4vw,38px)/1.15 var(--sans);margin:10px 0 8px;color:var(--ink)}
+#res .lead{color:var(--dim);font:16px/1.5 var(--sans);margin:0 0 22px}
+.cps{display:grid;gap:10px}
+.cp{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:42px 1fr auto;gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:rgba(10,20,38,.85);color:var(--ink);transition:border-color .15s,transform .15s}
+.cp:hover,.cp:focus-visible{border-color:var(--sky);transform:translateX(3px)}
+.cp .n{width:42px;height:42px;border-radius:50%;border:1px solid #2e4566;display:grid;place-items:center;font:700 13px var(--mono);color:var(--sky)}
+.cp b{display:block;font:600 16px var(--sans)}.cp small{display:block;color:var(--dim);font:13px/1.4 var(--sans);margin-top:2px}
+.cp .pt{font:600 12px var(--mono);color:var(--dim);text-align:right}
+.cp.last{border-color:var(--amber);background:rgba(40,26,4,.55)}.cp.last .n{border-color:var(--amber);color:var(--amber)}.cp.last .pt{color:var(--amber)}
+.cp.locked{opacity:.38;cursor:default;transform:none!important;border-color:var(--line)!important}
+#res .foot{margin-top:18px;color:var(--dim);font:12px var(--mono)}
 .wrap{max-width:980px;margin:0 auto;padding:calc(var(--bar) + 40px) 24px 40px}
 .kick{font:600 12px var(--mono);letter-spacing:.2em;color:var(--sky)}
 h1{font-size:clamp(30px,5vw,54px);line-height:1.05;margin:10px 0 14px;letter-spacing:-.01em}
@@ -186,6 +215,15 @@ body.intro #spd{visibility:hidden}
 </div>
 
 
+<section class="screen" id="res" aria-labelledby="rtitle">
+ <div class="wrap">
+  <div class="kick">MISSION CONTROL · WELCOME BACK</div>
+  <h1 id="rtitle">Pick up where you left off.</h1>
+  <p class="lead">Resume from any checkpoint you've reached, or start again from Earth orbit. Your score and unlocked résumé pieces come back with you.</p>
+  <div class="cps" id="cps"></div>
+  <div class="foot" id="rfoot"></div>
+ </div>
+</section>
 <section class="screen" id="deb" aria-labelledby="dtitle">
  <div class="wrap">
   <div class="kick">MISSION COMPLETE · DEBRIEF</div>
@@ -284,10 +322,17 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') toggle(null)
 document.querySelector('[data-copy]').addEventListener('click', e => { e.preventDefault(); (navigator.clipboard ? navigator.clipboard.writeText('sambhavjain1404@gmail.com') : Promise.reject()).then(() => { e.target.textContent = 'COPIED'; setTimeout(() => e.target.textContent = 'COPY', 1500); }, () => {}); });
 
 /* ---------- scenes ---------- */
-function src(i, intro) { const p = new URLSearchParams(intro ? { shell: '1', intro: '1' } : { shell: '1', skip: '1' }); if (S.auto) p.set('auto', '1'); if (FAST) p.set('fast', FAST); return SCENES[i].file + '?' + p; }
+function src(i, intro) { const p = new URLSearchParams(intro ? { shell: '1', intro: '1' } : { shell: '1', skip: '1' }); if (S.auto) p.set('auto', '1'); if (FAST) p.set('fast', FAST); if (S.from && !intro) { p.set('from', S.from); S.from = ''; } return SCENES[i].file + '?' + p; }
 /* seamless handoff: the next act waits in standby, then continues from the exact end shot (see handoff contract) */
 function dropStandby() { if (S.sb) { S.sb.f.remove(); S.sb = null; } clearTimeout(S.sbT); clearTimeout(S.hoT); }
-function schedulePreload() { clearTimeout(S.sbT); if (S.scene >= 0 && S.scene < SCENES.length - 1 && !S.sb) S.sbT = setTimeout(() => preload(S.scene + 1), 3000); }
+function schedulePreload() {
+ clearTimeout(S.sbT); if (!(S.scene >= 0 && S.scene < SCENES.length - 1) || S.sb) return;
+ const i = S.scene + 1, t0 = performance.now(), want = S.scene === 0 ? .55 : .28;
+ const check = () => { if (S.sb || S.scene !== i - 1) return;
+  if (S.p >= want || performance.now() - t0 > 150000 || FAST) { const go = () => preload(i); window.requestIdleCallback ? requestIdleCallback(go, { timeout: 2000 }) : go(); }
+  else S.sbT = setTimeout(check, 1000); };
+ S.sbT = setTimeout(check, FAST ? 3000 : 8000);
+}
 function preload(i) {
  if (S.sb || S.scene !== i - 1) return;
  const f = document.createElement('iframe'); f.className = 'sb'; f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
@@ -304,6 +349,7 @@ function swapIn() {
  const old = S.frame, f = sb.f; f.classList.remove('sb'); f.classList.add('swap'); f.removeAttribute('aria-hidden'); f.removeAttribute('title'); f.setAttribute('aria-label', 'Mission scene: ' + SCENES[sb.i].id);
  requestAnimationFrame(() => f.classList.add('on'));
  S.frame = f; S.scene = sb.i; S.p = 0; S.done = false; drawStrip(); if (S.spd !== 1) send({ cmd: 'speed', k: S.spd });
+ cpSave(sb.i === 1 ? 'lunar' : 'rove');
  f.tabIndex = 0; focusFrame();
  setTimeout(() => { old && old.remove(); f.classList.remove('swap'); focusFrame(); }, 450);
  schedulePreload();
@@ -311,6 +357,7 @@ function swapIn() {
 function fallbackNext() { clearTimeout(S.hoT); const n = S.scene + 1; dropStandby(); if (n < SCENES.length) start(n); else debrief(); }
 function start(i, intro) {
  toggle(null); dropStandby(); S.scene = i; S.p = 0; S.done = false; drawStrip();
+ if (!intro && i > 0 && !S.from) cpSave(i === 1 ? 'lunar' : 'rove');
  const old = S.frame, f = document.createElement('iframe');
  f.setAttribute('aria-label', 'Mission scene: ' + SCENES[i].id); f.allow = 'autoplay; fullscreen; clipboard-write'; f.src = src(i, intro);
  $('stage').appendChild(f); S.frame = f;
@@ -358,13 +405,14 @@ window.addEventListener('message', e => {
   case 'intro': if (m.on) setIntro(true); else { setIntro(false); S.auto = !!m.auto; if (!m.auto) S.everManual = true; schedulePreload(); } break;
   case 'phase': S.p = Math.max(S.p, +m.p || 0); drawStrip(); break;
   case 'score': addPts(m.pts | 0, m.why); break;
-  case 'unlock': unlock(m); break;
+  case 'unlock': unlock(m); if (S.scene === 0 && S.unlocks.filter(u => u.scene === 0).length >= 6) cpSave('lunar'); break;
   case 'ap': S.auto = !!m.on; if (!m.on) S.everManual = true; break;
   case 'contact': toggle('ct', true); break;
   case 'go': { const i = SCENES.findIndex(s => s.id === m.act); if (i >= 0) start(i); break; }
   case 'done': if (S.done) break; S.done = true; S.p = 1; drawStrip(); next(); break;
   case 'complete': S.done = true; S.complete = true; S.p = 1; drawStrip(); break; // contact page up: mission over, no debrief
   case 'gosite': location.href = m.url === 'mission-control-mockup.html' ? m.url : 'mission-control-mockup.html'; break;
+  case 'checkpoint': if (m.id === 'fine') cpSave('fine'); break;
   case 'handoff': if (S.awaitHO) { clearTimeout(S.awaitHO); S.awaitHO = 0; handoff(m.state); } break;
  }
 });
@@ -391,11 +439,42 @@ function debrief() {
 }
 $('dagain').onclick = () => { location.href = 'mission.html?play=1'; };
 
+/* ---------- checkpoints: resume after a detour to the classic site ---------- */
+const CPK = 'snj-checkpoints', CPS = [
+ { id: 'orbit', scene: 0, t: 'Earth orbit', d: 'Start over: build the orbiter from the first ring' },
+ { id: 'lunar', scene: 1, t: 'Orbiter at the Moon', d: 'Orbiter built: continue from lunar orbit, ready to release the lander' },
+ { id: 'fine', scene: 1, from: 'fine', t: 'Fine braking', d: 'The lander, braking toward the landing zone' },
+ { id: 'rove', scene: 2, t: 'Rover on the surface', d: 'Drive out, run the experiments, call Earth' }];
+function cpLoad() { try { const o = JSON.parse(localStorage.getItem(CPK) || 'null'); if (o && o.v === 1 && Date.now() - o.at < 60 * 864e5) return o; } catch (e) {} return null; }
+function cpSave(id) {
+ if (S.resuming === id) return; // the checkpoint we just resumed from already holds this state
+ try { const o = cpLoad() || { v: 1, cps: {} }; o.at = Date.now(); o.auto = S.auto; o.cps[id] = { score: S.score, unlocks: S.unlocks.map(u => Object.assign({}, u)), at: Date.now() };
+  // a later run that passes an earlier checkpoint forgets the checkpoints after it from the old run
+  const k = CPS.findIndex(c => c.id === id); CPS.slice(k + 1).forEach(c => { if (o.cps[c.id] && o.cps[c.id].at < o.cps[id].at - 1000) delete o.cps[c.id]; });
+  localStorage.setItem(CPK, JSON.stringify(o)); } catch (e) {}
+}
+function resumeFrom(c, saved) {
+ $('res').classList.remove('on');
+ if (c.id === 'orbit') { setIntro(true); start(0, true); return; }
+ const st = saved.cps[c.id]; S.score = S.shown = st.score; $('sc').textContent = st.score.toLocaleString();
+ S.unlocks = st.unlocks; renderLog(); S.auto = !!saved.auto; if (!S.auto) S.everManual = true; S.resuming = c.id; S.from = c.from || '';
+ setIntro(false); start(c.scene);
+}
+function showResume(saved) {
+ const have = CPS.filter(c => c.id === 'orbit' || saved.cps[c.id]), last = have[have.length - 1];
+ $('cps').innerHTML = CPS.map((c, i) => { const ok = c.id === 'orbit' || saved.cps[c.id], st = saved.cps[c.id];
+  return `<button type="button" class="cp${c === last ? ' last' : ''}${ok ? '' : ' locked'}" data-i="${i}"${ok ? '' : ' disabled aria-disabled="true"'}><span class="n">${i + 1}</span><span><b>${c.t}${c === last && c.id !== 'orbit' ? ' · resume' : ''}</b><small>${ok ? c.d : 'Not reached yet'}</small></span><span class="pt">${st ? st.score.toLocaleString() + ' pts<br>' + st.unlocks.length + '/' + TOTAL : ''}</span></button>`; }).join('');
+ $('cps').querySelectorAll('.cp:not(.locked)').forEach(b => b.onclick = () => resumeFrom(CPS[+b.dataset.i], saved));
+ $('rfoot').textContent = 'Saved on this device · ' + new Date(saved.at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+ document.body.classList.add('intro'); $('res').classList.add('on'); setTimeout(() => { const b = $('cps').querySelector('.cp.last'); b && b.focus({ preventScroll: true }); }, 50);
+}
+
 /* ---------- go ---------- */
 function setIntro(on) { S.intro = on; document.body.classList.toggle('intro', on); }
 function go(auto) { S.auto = auto; if (!auto) S.everManual = true; start(0); }
 // default: the orbit scene's own 3D loader and brief are the first screen
-if (Q.has('auto')) go(true); else if (Q.has('play')) go(false); else { setIntro(true); start(0, true); }
+const saved = cpLoad();
+if (Q.has('auto')) go(true); else if (Q.has('play')) go(false); else if (saved && Object.keys(saved.cps).length) showResume(saved); else { setIntro(true); start(0, true); }
 drawStrip();
 })();
 </script>

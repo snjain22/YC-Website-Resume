@@ -878,8 +878,17 @@ for(const [k,f,srgb] of [['day','earth_day_4k.jpg',1],['night','earth_night_4k.j
 setTimeout(()=>{texDone=1},12000);
 // sharper maps stream in after the scene is up: 16K Earth (two 8K halves) on big screens, 8K on phones that can take it
 const HIRES={};
-function loadHiRes(){const mx=renderer.capabilities.maxTextureSize,hl=new THREE.TextureLoader(),an=renderer.capabilities.getMaxAnisotropy(),L=(f,srgb,cb)=>hl.load(TEX+f,t=>{t.anisotropy=an;if(srgb)t.colorSpace=THREE.SRGBColorSpace;cb(t)});
- if(mx<8192)return;
+function loadHiRes(){
+ // phones and tablets keep the 4K maps: decoding and uploading 8K images there stalls the frame for seconds
+ if(MOBILE||renderer.capabilities.maxTextureSize<8192)return;
+ // wait until the intro camera has landed on the craft and the visitor has been flying for a while
+ if(mode==='loading'||mode==='intro'||!metStart||performance.now()-metStart<8000){setTimeout(loadHiRes,1000);return}
+ const an=renderer.capabilities.getMaxAnisotropy(),q=[];let busy=false;
+ // decode off the main thread (createImageBitmap), then upload one texture per idle moment
+ const pump=()=>{if(busy||!q.length)return;busy=true;const [f,srgb,cb]=q.shift();
+  fetch(TEX+f).then(r=>r.blob()).then(b=>createImageBitmap(b,{imageOrientation:'flipY'})).then(bm=>{const t=new THREE.Texture(bm);t.flipY=false;t.anisotropy=an;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;
+   const up=()=>{renderer.initTexture(t);cb(t);busy=false;setTimeout(pump,1200)};(window.requestIdleCallback?requestIdleCallback(up,{timeout:1500}):setTimeout(up,50))}).catch(()=>{busy=false;pump()})};
+ const L=(f,srgb,cb)=>{q.push([f,srgb,cb]);pump()};
  const big=!MOBILE&&innerWidth>=1200&&(navigator.deviceMemory||8)>=8; // two 8K halves need ~700 MB of GPU memory
  if(big){let n=0;const h={};const done=()=>{if(++n<2||!earth)return;const u=earth.material.uniforms;u.dayW.value=h.w;u.dayE.value=h.e;u.hi.value=1};
   L('earth_day_16k_w.jpg',1,t=>{h.w=t;done()});L('earth_day_16k_e.jpg',1,t=>{h.e=t;done()})}
@@ -1057,7 +1066,7 @@ const steps=[
   lf.addElement(new LensflareElement(g1,60,.45));lf.addElement(new LensflareElement(g2,140,.65));lf.addElement(new LensflareElement(g1,90,.85));lf.addElement(new LensflareElement(g2,70,1));
   fl.add(lf);fl.visible=!ECLIPSE;sunFl=fl;
   moon=new THREE.Mesh(new THREE.SphereGeometry(MOON_R,192,96),new THREE.MeshStandardMaterial({map:tex.moon,normalMap:tex.moonN,normalScale:new THREE.Vector2(1.4,1.4),roughness:1,metalness:0,emissive:0xffffff,emissiveMap:tex.moon,emissiveIntensity:.16}));
-  moon.position.copy(MOON_DIR).multiplyScalar(MOON_D);moon.rotation.y=2.2;scene.add(moon);setTimeout(loadHiRes,1500);}],
+  moon.position.copy(MOON_DIR).multiplyScalar(MOON_D);moon.rotation.y=2.2;scene.add(moon);setTimeout(loadHiRes,3000);}],
  ['MAPPING STAR FIELD · HIPPARCOS CATALOGUE',async()=>{
   try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),6000);const base='https://cdn.jsdelivr.net/gh/ofrohn/d3-celestial@master/data/';
    const [st,cl]=await Promise.all([fetch(base+'stars.6.json',{signal:ctl.signal}).then(r=>r.json()),fetch(base+'constellations.lines.json',{signal:ctl.signal}).then(r=>r.json())]);
@@ -1109,7 +1118,7 @@ const steps=[
   capsule.position.set(0,.8,80);scene.add(capsule);await loadLogo()}],
  ['PLACING CAREER PODS · 6 CHAPTERS',async()=>{buildPods();line('<span class="cy">  ↳ education → research → 4 roles, in timeline order · each pod waits on its own ring</span>')}],
  ['PLOTTING CHAPTER RINGS · 6 BURNS + TLI',async()=>{initRoute()}],
- ['COMPILING SHADERS',async()=>{renderer.compile(scene,camera)}],
+ ['COMPILING SHADERS',async()=>{Object.values(tex).forEach(t=>{try{renderer.initTexture(t)}catch(e){}});if(renderer.compileAsync)await renderer.compileAsync(scene,camera);else renderer.compile(scene,camera)}],
 ];
 async function boot(){
  if(INTRO)post({ev:'intro',on:true});
