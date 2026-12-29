@@ -474,8 +474,8 @@ const log=$('log');
 function line(t){const d=document.createElement('div');d.innerHTML=t;log.appendChild(d);while(log.children.length>7)log.firstChild.remove();return d}
 function setPct(p,l){$('prog').style.strokeDashoffset=503*(1-p/100);$('pctn').textContent=Math.round(p);if(l)$('pctl').textContent=l}
 const wait=ms=>new Promise(r=>setTimeout(r,SKIP?0:ms));
-const tl=new THREE.TextureLoader(),TEXB='https://cdn.jsdelivr.net/gh/mrdoob/three.js@r170/examples/textures/planets/',tex={};let texN=0;
-for(const [k,f,srgb] of [['day','earth_atmos_2048.jpg',1],['night','earth_lights_2048.png',1],['clouds','earth_clouds_1024.png',0]]){tex[k]=tl.load(TEXB+f,()=>texN++,undefined,()=>texN++);if(srgb)tex[k].colorSpace=THREE.SRGBColorSpace}
+const tl=new THREE.TextureLoader(),TEXB='assets/tex/',tex={};let texN=0;
+for(const [k,f,srgb] of [['day','earth_day_4k.jpg',1],['night','earth_night_4k.jpg',1],['clouds','earth_clouds_2k.jpg',0]]){tex[k]=tl.load(TEXB+f,()=>texN++,undefined,()=>texN++);if(srgb)tex[k].colorSpace=THREE.SRGBColorSpace}
 const skyG=new THREE.Group();scene.add(skyG);skyG.rotation.set(-1.2,.6,.3); // same as the land act; follows the camera so it never shows parallax
 const skyDir=(ra,dec)=>{const r=ra*D2R,d=dec*D2R;return V3(Math.cos(d)*Math.cos(r),Math.sin(d),-Math.cos(d)*Math.sin(r))};
 let starMats=[];
@@ -827,7 +827,7 @@ const steps=[
   // same angular size as the land act's Earth (r 3200 at 60 km), seen from the lander; oriented exactly as the land act does it:
   // the real subsolar point faces our sun, and the visitor's home is turned as far toward the Moon as that allows
   earth=new THREE.Mesh(new THREE.SphereGeometry(ER,96,48),mat);scene.add(earth);
-  earthHalo=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('rgba(120,170,255,.0)','rgba(90,150,255,.18)',256),blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false}));earthHalo.scale.setScalar(ER*8400/3200);earthHalo.position.copy(earth.position);scene.add(earthHalo);
+  earthHalo=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('rgba(120,170,255,.0)','rgba(90,150,255,.07)',256),blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false}));earthHalo.scale.setScalar(ER*8400/3200);earthHalo.position.copy(earth.position);scene.add(earthHalo);
   youDot=new THREE.Sprite(new THREE.SpriteMaterial({map:GLOW,color:new THREE.Color(3,2.3,1.2),sizeAttenuation:false,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));youDot.scale.setScalar(.018);youDot.position.copy(geo(GEO.lat,GEO.lon)).multiplyScalar(ER*1.01);earth.add(youDot);placeSky()}],
  ['MAPPING THE STAR FIELD',async()=>{if(STANDBY){await loadStars();return}if(SKIP){loadStars();return}const r=await loadStars();line(r?`<span class="cy">  ↳ ${r}, real positions</span>`:'<span style="color:#f59e0b">  ↳ catalogue offline, synthetic sky</span>')}],
  ['LOCATING YOUR GROUND STATION',async()=>{line(`<span class="cy">  ↳ ${GEO.country} · ${localTime()} local · ${dayWord}</span>`)}],

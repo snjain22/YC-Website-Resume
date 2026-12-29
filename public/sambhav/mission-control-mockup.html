@@ -63,7 +63,7 @@ section{padding:96px 0;border-bottom:1px solid var(--line);position:relative}
 .card li:before{content:'›';position:absolute;left:4px;color:var(--cy);font-family:var(--mono)}
 .mlist{display:flex;flex-direction:column;gap:10px}
 .mrow{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
-.mrow.on{border-color:var(--cy);background:#0b1730}
+.mrow.on{border-color:var(--cy);background:#0b1730}.mrow{cursor:pointer;transition:border-color .15s,background .15s,transform .15s}.mrow:hover{border-color:#2a6a8f;transform:translateX(-2px)}.mrow:focus-visible{outline:2px solid var(--cy);outline-offset:2px}.tp{outline:none}.tp:focus-visible .ring{stroke:#7dd3fc}.tp{cursor:pointer}.tp .dot{fill:#38bdf8;transition:r .15s}.tp .ring{stroke:transparent}.tp text{fill:#7dd3fc}.tp:hover .dot{r:9}.tp.on .dot{fill:#f59e0b;r:9}.tp.on .ring{stroke:#f59e0b}.tp.on text{fill:#fbbf24}#mcard{transition:opacity .18s}#mcard.sw{opacity:.25}
 .patch{width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;color:var(--cy2)}
 .mrow .t{font-weight:500}.mrow .s{font-size:13px;color:var(--dim)}
 .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -170,31 +170,22 @@ footer .wrap{flex-direction:column;gap:8px}}
 <svg viewBox="0 0 1136 250" preserveAspectRatio="none">
 <path d="M20 230 C 300 225, 520 170, 700 110 S 1000 30, 1116 20" fill="none" stroke="#38bdf8" stroke-width="2"/>
 <path d="M20 230 C 300 225, 520 170, 700 110 S 1000 30, 1116 20" fill="none" stroke="#38bdf8" stroke-width="10" opacity=".12"/>
-<g font-family="JetBrains Mono" font-size="11" fill="#7dd3fc">
-<circle cx="140" cy="227" r="6" fill="#38bdf8"/><text x="120" y="208">2024 · SAMSUNG</text>
-<circle cx="420" cy="195" r="6" fill="#38bdf8"/><text x="380" y="176">MAY 25 · ALSHAYA</text>
-<circle cx="560" cy="160" r="6" fill="#38bdf8"/><text x="530" y="141">JUN 25 · RAPHE</text>
-<circle cx="760" cy="92" r="6" fill="#38bdf8"/><text x="700" y="73">AUG 25 · HYPERVERGE</text>
-<circle cx="1010" cy="38" r="9" fill="#f59e0b"/><circle cx="1010" cy="38" r="16" fill="none" stroke="#f59e0b"/><text x="920" y="70" fill="#fbbf24">AUG 26 · AL MADA</text>
-</g></svg></div>
+<g font-family="JetBrains Mono" font-size="11"><g class="tp" data-m="4" tabindex="0" role="button" aria-label="2024 · SAMSUNG"><circle class="hit" cx="140" cy="227" r="26" fill="transparent"/><circle class="ring" cx="140" cy="227" r="16" fill="none"/><circle class="dot" cx="140" cy="227" r="7"/><text x="120" y="208">2024 · SAMSUNG</text></g><g class="tp" data-m="2" tabindex="0" role="button" aria-label="MAY 25 · ALSHAYA"><circle class="hit" cx="420" cy="195" r="26" fill="transparent"/><circle class="ring" cx="420" cy="195" r="16" fill="none"/><circle class="dot" cx="420" cy="195" r="7"/><text x="380" y="176">MAY 25 · ALSHAYA</text></g><g class="tp" data-m="3" tabindex="0" role="button" aria-label="JUN 25 · RAPHE"><circle class="hit" cx="560" cy="160" r="26" fill="transparent"/><circle class="ring" cx="560" cy="160" r="16" fill="none"/><circle class="dot" cx="560" cy="160" r="7"/><text x="530" y="141">JUN 25 · RAPHE</text></g><g class="tp" data-m="1" tabindex="0" role="button" aria-label="AUG 25 · HYPERVERGE"><circle class="hit" cx="760" cy="92" r="26" fill="transparent"/><circle class="ring" cx="760" cy="92" r="16" fill="none"/><circle class="dot" cx="760" cy="92" r="7"/><text x="700" y="73">AUG 25 · HYPERVERGE</text></g><g class="tp" data-m="0" tabindex="0" role="button" aria-label="AUG 26 · AL MADA"><circle class="hit" cx="1010" cy="38" r="26" fill="transparent"/><circle class="ring" cx="1010" cy="38" r="16" fill="none"/><circle class="dot" cx="1010" cy="38" r="7"/><text x="920" y="70">AUG 26 · AL MADA</text></g></g></svg></div>
 <div class="mcards">
-<div class="card active">
-<div class="lbl" style="color:var(--amb)">● Active mission</div>
-<h3>Technical Lead (Freelance) · Al Mada</h3>
-<div class="dim mono" style="font-size:12px">AUG 2026 – PRESENT</div>
-<ul>
-<li>Lead a team of 5 building a multi-tenant WhatsApp AI agent for restaurant bookings.</li>
-<li>FastAPI and PostgreSQL backend, Dockerised on DigitalOcean, on the Meta WhatsApp Cloud API.</li>
-<li>Gemini as the main model, with automatic OpenAI fallback for reliability.</li>
-</ul>
-<div class="chips" style="margin-top:16px"><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span><span class="tag">DigitalOcean</span><span class="tag">Gemini</span><span class="tag">OpenAI</span></div>
+<div class="card active" id="mcard" aria-live="polite">
+<div class="lbl" id="mlbl" style="color:var(--amb)">● Active mission</div>
+<h3 id="mttl">Technical Lead (Freelance) · Al Mada</h3>
+<div class="dim mono" id="mdate" style="font-size:12px">AUG 2026 – PRESENT · KUWAIT</div>
+<ul id="mbul"></ul>
+<div class="chips" id="mchips" style="margin-top:16px"></div>
+</div>
 </div>
 <div class="mlist">
-<div class="mrow on"><div class="patch">AM</div><div><div class="t">Al Mada</div><div class="s">Technical Lead</div></div><span class="mono amb" style="font-size:11px">LIVE</span></div>
-<div class="mrow"><div class="patch">HV</div><div><div class="t">HyperVerge</div><div class="s">ML Engineer Intern · NAICS/SIC with multimodal LLMs</div></div><span class="mono dim" style="font-size:11px">25–26</span></div>
-<div class="mrow"><div class="patch">MH</div><div><div class="t">M.H. Alshaya</div><div class="s">Data, Analytics and AI Intern · Kuwait</div></div><span class="mono dim" style="font-size:11px">2025</span></div>
-<div class="mrow"><div class="patch">RM</div><div><div class="t">Raphe mPhibr</div><div class="s">Software Research · GPS-denied UAV nav</div></div><span class="mono dim" style="font-size:11px">2025</span></div>
-<div class="mrow"><div class="patch">SP</div><div><div class="t">Samsung PRISM</div><div class="s">Large Action Model · Gemma-2B on device</div></div><span class="mono dim" style="font-size:11px">24–25</span></div>
+<div class="mrow on" data-m="0" tabindex="0" role="button" aria-pressed="true"><div class="patch">AM</div><div><div class="t">Al Mada</div><div class="s">Technical Lead</div></div><span class="mono amb" style="font-size:11px">LIVE</span></div>
+<div class="mrow" data-m="1" tabindex="0" role="button" aria-pressed="false"><div class="patch">HV</div><div><div class="t">HyperVerge</div><div class="s">ML Engineer Intern · NAICS/SIC with multimodal LLMs</div></div><span class="mono dim" style="font-size:11px">25–26</span></div>
+<div class="mrow" data-m="2" tabindex="0" role="button" aria-pressed="false"><div class="patch">MH</div><div><div class="t">M.H. Alshaya</div><div class="s">Data, Analytics and AI Intern · Kuwait</div></div><span class="mono dim" style="font-size:11px">2025</span></div>
+<div class="mrow" data-m="3" tabindex="0" role="button" aria-pressed="false"><div class="patch">RM</div><div><div class="t">Raphe mPhibr</div><div class="s">Software Research · GPS-denied UAV nav</div></div><span class="mono dim" style="font-size:11px">2025</span></div>
+<div class="mrow" data-m="4" tabindex="0" role="button" aria-pressed="false"><div class="patch">SP</div><div><div class="t">Samsung PRISM</div><div class="s">Large Action Model · Gemma-2B on device</div></div><span class="mono dim" style="font-size:11px">24–25</span></div>
 </div></div>
 </div></section>
 
@@ -255,6 +246,18 @@ footer .wrap{flex-direction:column;gap:8px}}
 <footer><div class="wrap"><span>© 2026 SAMBHAV NATH JAIN · BUILT ON EARTH</span><span>LAT 12.9° N · LON 77.6° E · <span class="grn">ALL SYSTEMS NOMINAL</span></span></div></footer>
 
 <script>
+const MIS=[
+ {lbl:'● Active mission',live:1,t:'Technical Lead (Freelance) · Al Mada',d:'AUG 2026 – PRESENT · KUWAIT',b:['Lead a freelance team of 5 engineers building a multi-tenant WhatsApp AI reservation agent that takes restaurant bookings 24/7 in Arabic and English.','Own the architecture, delivery and client relationship; broke the product into tickets and unblocked the team through to the first restaurant pilot.','Set up a reviewed pull-request workflow and an automated suite of ~900 tests, with AI coding agents in separate implement and verify stages.','Designed hosting for ~100 clients (PostgreSQL, Docker on DigitalOcean) on the Meta WhatsApp Cloud API, with LLM fallback across Gemini and OpenAI.'],c:['FastAPI','PostgreSQL','Docker','DigitalOcean','Gemini','OpenAI']},
+ {lbl:'Mission log · 02',t:'Machine Learning Engineer Intern · HyperVerge',d:'AUG 2025 – JUN 2026 · BANGALORE',b:['Built a 0-to-1 business classification system for US enterprise clients, predicting NAICS/SIC codes with multimodal LLMs and web intelligence across 6+ data sources.','Built a production computer vision pipeline for merchant categorisation and multilingual text extraction from shop images, for real-time small-business lending decisions.','Used ML evaluation frameworks to measure accuracy and output quality before release.'],c:['Python','LLMs','Gemini (Vertex AI)','Computer Vision','ML Evaluation']},
+ {lbl:'Mission log · 03',t:'Data, Analytics & AI Intern · M.H. Alshaya',d:'MAY 2025 – JUN 2025 · KUWAIT CITY',b:['Deployed SharePoint document automation with GPT-4 on Azure OpenAI for instant summarisation and indexing of enterprise files.','Built Copilot agents in Copilot Studio with a Power Apps front end, so business users could query company knowledge in plain language.','Prototyped multi-agent orchestration in Azure AI Foundry, and automated Jira ticket analysis with AI, cutting analysis time by 90%.'],c:['Azure OpenAI','AI Foundry','Copilot Studio','Power Apps','SharePoint']},
+ {lbl:'Mission log · 04',t:'Software Research Intern · Raphe mPhibr',d:'JUN 2025 – JUL 2025 · NOIDA',b:['Developed a SITL simulation environment linking 3D simulation software with proprietary UAV autopilots, for VTOL testing, mission planning and pilot training.','Designed a GPS-independent navigation algorithm for autonomous flight in GPS-denied zones, with seamless mode transitions.','Consolidated several actuator testing tools into one flight-planning application, reducing test time; recognised by senior management.'],c:['SITL','UAV autopilots','VTOL','Navigation']},
+ {lbl:'Mission log · 05',t:'Samsung PRISM Research · Samsung R&D Institute India',d:'JUN 2024 – FEB 2025 · REMOTE',b:['Built a Large Action Model that runs Android actions (Wi-Fi and Bluetooth toggles, sending SMS) from natural-language prompts.','Compared an offline Gemma-2B model fine-tuned with LoRA against an online Llama 3.3 70B tool-calling agent, weighing privacy, performance and network dependency.','First-author paper: “Automation of Android-based actions using large action models”, Connecting Intelligence, CRC Press (Taylor & Francis), 2026.'],c:['Java','Python','Gemma-2B (LoRA)','Llama 3.3 70B','Tool calling']}];
+const $m=id=>document.getElementById(id),esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);let curM=-1;
+function showM(k,anim){if(k===curM)return;curM=k;const m=MIS[k],card=$m('mcard'),fill=()=>{$m('mlbl').textContent=m.lbl;$m('mlbl').style.color=m.live?'var(--amb)':'var(--cy)';$m('mttl').textContent=m.t;$m('mdate').textContent=m.d;$m('mbul').innerHTML=m.b.map(x=>'<li>'+esc(x)+'</li>').join('');$m('mchips').innerHTML=m.c.map(x=>'<span class="tag">'+esc(x)+'</span>').join('');card.classList.remove('sw')};
+ document.querySelectorAll('.mrow').forEach(r=>{const on=+r.dataset.m===k;r.classList.toggle('on',on);r.setAttribute('aria-pressed',on)});document.querySelectorAll('.tp').forEach(p=>p.classList.toggle('on',+p.dataset.m===k));
+ if(anim){card.classList.add('sw');setTimeout(fill,160)}else fill()}
+document.querySelectorAll('.mrow,.tp').forEach(el=>{const go=()=>showM(+el.dataset.m,1);el.addEventListener('click',go);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+showM(0,0);
 (()=>{const c=document.querySelector('.clock');const t=()=>{if(c)c.textContent='UTC '+new Date().toISOString().slice(11,19)};t();setInterval(t,1000);
  const b=document.getElementById('fsend');if(b)b.addEventListener('click',()=>{const v=id=>(document.getElementById(id).value||'').trim(),n=v('fn'),e=v('fe'),m=v('fm');
   b.href='mailto:sambhavjain1404@gmail.com?subject='+encodeURIComponent('Hello from '+(n||'your site'))+'&body='+encodeURIComponent(m+(n||e?'\n\n'+n+(e?' <'+e+'>':''):''))})})();

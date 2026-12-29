@@ -482,9 +482,9 @@ function line(t){const d=document.createElement('div');d.innerHTML=t;log.appendC
 function setPct(p,l){$('prog').style.strokeDashoffset=653*(1-p/100);$('pctn').textContent=Math.round(p);if(l)$('pctl').textContent=l}
 const wait=ms=>new Promise(r=>setTimeout(r,SKIP?0:ms));
 const tl=new THREE.TextureLoader();
-const TEX='https://cdn.jsdelivr.net/gh/mrdoob/three.js@r170/examples/textures/planets/';
+const TEX='assets/tex/'; // NASA Blue Marble / Black Marble
 const tex={};let texN=0;
-for(const [k,f,srgb] of [['day','earth_atmos_2048.jpg',1],['night','earth_lights_2048.png',1],['clouds','earth_clouds_1024.png',0]]){tex[k]=tl.load(TEX+f,()=>texN++,undefined,()=>texN++);if(srgb)tex[k].colorSpace=THREE.SRGBColorSpace}
+for(const [k,f,srgb] of [['day','earth_day_4k.jpg',1],['night','earth_night_4k.jpg',1],['clouds','earth_clouds_2k.jpg',0]]){tex[k]=tl.load(TEX+f,()=>texN++,undefined,()=>texN++);if(srgb)tex[k].colorSpace=THREE.SRGBColorSpace}
 const skyG=new THREE.Group();scene.add(skyG);skyG.rotation.set(-1.2,.6,.3);
 const skyDir=(ra,dec)=>{const r=ra*D2R,d=dec*D2R;return V3(Math.cos(d)*Math.cos(r),Math.sin(d),-Math.cos(d)*Math.sin(r))};
 function synthStars(n,size,op){const g=new THREE.BufferGeometry(),p=new Float32Array(n*3);for(let i=0;i<n;i++){const v=new THREE.Vector3().randomDirection().multiplyScalar(400000);p.set([v.x,v.y,v.z],i*3)}g.setAttribute('position',new THREE.BufferAttribute(p,3));skyG.add(new THREE.Points(g,new THREE.PointsMaterial({size,sizeAttenuation:false,color:0xdfe8ff,transparent:true,opacity:op,depthWrite:false})))}
@@ -521,7 +521,7 @@ const steps=[
    const pr=v=>v.clone().addScaledVector(SUN,-v.dot(SUN)).normalize(),a=pr(home),b=pr(toMoon);const ang=Math.atan2(V3().crossVectors(a,b).dot(SUN),a.dot(b));
    earth.quaternion.copy(new THREE.Quaternion().setFromAxisAngle(SUN,ang).multiply(q1))}
   scene.add(earth);
-  const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('rgba(120,170,255,.0)','rgba(90,150,255,.18)',256),blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false}));halo.scale.setScalar(8400);halo.position.copy(earth.position);scene.add(halo);
+  const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('rgba(120,170,255,.0)','rgba(90,150,255,.07)',256),blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false}));halo.scale.setScalar(8400);halo.position.copy(earth.position);scene.add(halo);
   line(`<span class="cy">  ↳ Earth from the Moon tonight: ${Math.round(EARTH_LIT*100)}% lit · ${localTime()} in ${GEO.country} (${dayWord})</span>`)}],
  ['MAPPING THE STAR FIELD',async()=>{if(SKIP){loadStars();return}const r=await loadStars();line(r?`<span class="cy">  ↳ ${r}, real positions</span>`:'<span style="color:#f59e0b">  ↳ catalogue offline, using a synthetic sky</span>')}],
  ['MATING LANDER TO ORBITER · LOADING LOGO',async()=>{buildLander();buildOrbiter();buildHorizon();buildGhost();buildGuide();buildOutline();await Promise.race([loadLogo(),new Promise(r=>setTimeout(r,4000))])}],
