@@ -2,8 +2,12 @@
 const nextConfig = {
   reactStrictMode: true,
   async redirects() {
-    // /sambhav is now the 3D mission (static files in public/sambhav/)
-    return [{ source: "/sambhav", destination: "/sambhav/mission.html", permanent: false }];
+    return [
+      // snjain.tech/ and www.snjain.tech/ → the 3D mission
+      { source: "/", destination: "/sambhav/mission.html", permanent: false },
+      // /sambhav is now the 3D mission (static files in public/sambhav/)
+      { source: "/sambhav", destination: "/sambhav/mission.html", permanent: false },
+    ];
   },
 };
 
