@@ -210,9 +210,9 @@ html.shell .brow a.amb{display:none}
 <div class="ov" id="cc" role="dialog" aria-labelledby="cct"><div class="card">
  <div class="bk" id="cck">Earth link locked</div><h2 id="cct">Mission complete. Let's talk.</h2>
  <p>I'm <b>Sambhav Nath Jain</b>, an AI engineer<span id="ccKw" hidden> born and raised in Kuwait</span>. I build and ship generative AI: copilots and AI agents, RAG, multi-agent orchestration and intelligent automation.</p>
+ <div data-contact-form></div>
  <div class="crow mail"><span>sambhavjain1404@gmail.com</span><button type="button" id="ccopy">COPY</button><a class="btn sm" href="mailto:sambhavjain1404@gmail.com">EMAIL ↗</a></div>
- <a class="crow" href="https://www.linkedin.com/in/sambhav-jain-631365215" target="_blank" rel="noopener"><span>LinkedIn</span><em>↗</em></a>
- <a class="crow" href="https://github.com/snjain22" target="_blank" rel="noopener"><span>GitHub · snjain22</span><em>↗</em></a>
+ <div data-socials></div>
  <a class="crow" href="mission-control-mockup.html" target="_top"><span>View résumé</span><em>↗</em></a>
  <div class="cact"><button class="btn pri" id="cnight" type="button">CONTINUE TO SITE ▸</button><button class="btn" id="cclose" type="button">STAY HERE</button></div>
  <p class="cgo" id="cgo"></p>
@@ -1240,4 +1240,5 @@ async function boot(){if(STANDBY)ev('standby boot');line('<span class="cy">ROVER
  $('loader').style.opacity=0;setTimeout(()=>$('loader').style.display='none',800);openBrief(false)}
 boot().catch(e=>{console.error(e);line('<span style="color:#f87171">3D failed to start. Use the résumé or contact links.</span>')});
 </script>
+<script src="assets/contact.js" defer></script>
 </body></html>
